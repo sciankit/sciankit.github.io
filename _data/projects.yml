@@ -1,0 +1,336 @@
+# Projects, grouped by category (ai, engineering, course) and newest first within each.
+# Field reference: _data/README.md. image is empty unless a public picture of the project exists.
+
+# ---------- AI ----------
+- slug: stressloop
+  title: "StressLoop"
+  one_line: "Writes CAD code for a load-bearing part, checks it with FEA and revises it. Results so far come from its rule-based baseline."
+  period: "Oct 2026"
+  start: "2026-10"
+  category: ai
+  context: personal
+  event: ""
+  org: ""
+  team: ""
+  description: "StressLoop writes CadQuery code for a part from a spec, exports a STEP file, meshes it with gmsh, solves it with CalculiX and revises the geometry until the part carries its load at the lowest mass. It has two designers: a rule-based baseline that sizes a parametric template, and an LLM mode in which four Gemini subagents write, repair and revise free-form CAD code. In baseline mode it reached a feasible aluminum wall bracket at 97% stress utilization in 4 CAD-to-FEA passes of about 5 s each. The LLM mode is written and passes tests against a mocked client, but has not yet run against the live Gemini API."
+  highlights:
+    - "Each pass: CadQuery (OpenCascade) code, STEP export, gmsh quadratic tetrahedral mesh, CalculiX linear static solve, check against the spec."
+    - "Generated code runs in a subprocess with an import allowlist, then geometry checks: one valid solid, inside the envelope, no material in keep-out zones."
+    - "Specs, agent outputs and results are Pydantic models."
+    - "The FEA is checked against beam theory: a steel cantilever's tip deflection is within 1.1% of Euler–Bernoulli plus Timoshenko shear."
+    - "A FastAPI web tool shows every iteration with a three.js 3D von Mises plot and per-iteration STEP and code download."
+  awards: []
+  tags: ["LLM agents", "Agentic CAD", "FEA", "CadQuery", "CalculiX", "gmsh", "Pydantic", "FastAPI", "three.js"]
+  links: []
+  note: "Code is not public yet."
+  related_patents: []
+  related_publications: []
+  featured: true
+  image: "/assets/photos/tools/stressloop-wall-bracket-card.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "StressLoop's 3D viewer: an L-shaped aluminum wall bracket shaded by von Mises stress, with an orange arrow pressing down on the end of its arm."
+
+- slug: paper2structure
+  title: "Paper2Structure"
+  one_line: "LLM agents that turn an experimental materials paper into simulation-ready atomic structures."
+  period: "Oct 2026"
+  start: "2026-10"
+  category: ai
+  context: hackathon
+  event: "2026 Open Scientific Intelligence Hackathon"
+  org: ""
+  team: "Team of 3, with S. Cha and P. Oza"
+  description: "A multi-agent workflow built with Pydantic AI and pydantic-graph reads an experimental materials paper, figures included, and extracts structural constraints from each characterization technique (XRD, TEM, XPS and others). A sandboxed coding agent writes and runs the Python script that builds the structure. The paper's claims become typed checks, and a reviewer agent sends failing structures back for rework. The output is POSCAR and CIF files plus a script that reproduces each one."
+  highlights: []
+  awards: []
+  tags: ["LLM agents", "Multi-agent", "Pydantic AI", "pydantic-graph", "Materials science", "Atomic structures"]
+  links:
+    - label: "Code"
+      url: "https://github.com/sj-cha/paper2structure"
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: true
+  image: ""
+  image_alt: ""
+
+- slug: moodlens
+  title: "MoodLens"
+  one_line: "Early mental-health risk screening from wearable signals and message sentiment."
+  period: "Feb 2026"
+  start: "2026-02"
+  category: ai
+  context: hackathon
+  event: "Hacklethics hackathon"
+  org: ""
+  team: "Team of 3"
+  description: "MoodLens is an AI-assisted early-support app. It flags mental-health risk from wearable signals (heart-rate variability, sleep, steps) and message sentiment, using an XGBoost and multiMentalRoBERTa ensemble on Databricks. Risk maps to PHQ-9-aligned safety tiers, and ElevenLabs voice agents respond according to the risk level."
+  highlights: []
+  awards: []
+  tags: ["Machine learning", "XGBoost", "RoBERTa", "Databricks", "Voice agents", "Health"]
+  links:
+    - label: "Live demo"
+      url: "https://mymoodlens.vercel.app"
+    - label: "Code"
+      url: "https://github.com/sciankit/Depression_Screen"
+    - label: "Devpost"
+      url: "https://devpost.com/software/depression-screening"
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: running-buddy
+  title: "Running Buddy"
+  one_line: "A mixed-reality virtual pacer for Snap Spectacles."
+  period: "Apr 2025"
+  start: "2025-04"
+  category: ai
+  context: hackathon
+  event: "ImmerseGT 2025 XR hackathon, Georgia Tech"
+  org: ""
+  team: "Team of 4, with Y. Zhao, R. Ma and R. Wen"
+  description: "Running Buddy is an AR running companion for Snap Spectacles. A ghost-pacer hologram runs at your target pace, AR markers show the route, a chase mode turns the run into a game, and an AI coach talks to you mid-run. It won four awards at ImmerseGT 2025."
+  highlights: []
+  awards:
+    - "Gaming, Health & Fitness Track winner"
+    - "Meshy GenAI 3D Excellence Track winner"
+    - "Snap AR Track honorable mention"
+    - "MLH Best .Tech Domain Name"
+  tags: ["Augmented reality", "Snap Spectacles", "Generative AI", "Voice AI"]
+  links:
+    - label: "Devpost"
+      url: "https://devpost.com/software/running-buddy"
+    - label: "Code"
+      url: "https://github.com/GiantStaps/running-buddies"
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+# ---------- Engineering ----------
+- slug: hyperloop-vacuum-tube
+  title: "Hyperloop vacuum-tube test facility"
+  one_line: "A 400 m long, 2 m diameter vacuum tube funded by Indian Railways (RDSO), designed with a validated buckling method."
+  period: "Sep 2021 – Jul 2024"
+  start: "2021-09"
+  category: engineering
+  context: team
+  event: ""
+  org: "Avishkar Hyperloop, IIT Madras"
+  team: "Avishkar Hyperloop, IIT Madras"
+  description: "A vacuum tube has to hold against outside air pressure without buckling. I developed an FEM method for the buckling pressure of external pressure vessels and validated it within 3% of destructive tests. We used it to design a 400 m long, 2 m diameter vacuum-tube test facility funded by Indian Railways (RDSO, Rs 8.34 crore). I led the tube, track and civil design through to a 1/4-scale validated prototype."
+  highlights: []
+  awards: ["Team placed top 5 at European Hyperloop Week 2022 (TU Delft) and 2023 (Edinburgh)"]
+  tags: ["FEA", "Buckling", "Pressure vessels", "Civil infrastructure", "Hyperloop"]
+  links: []
+  note: ""
+  related_patents: ["449733", "425247"]
+  related_publications: ["pres-ncmdao-2022", "pres-ehw-2022", "pres-ehw-2023", "pres-chc-2022"]
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: hyperloop-piston-effect
+  title: "Piston-effect mitigation for hyperloop tubes"
+  one_line: "Using the opposite-direction tube to cut aerodynamic drag in a closed tube."
+  period: "Sep 2022 – Jul 2023"
+  start: "2022-09"
+  category: engineering
+  context: team
+  event: ""
+  org: "Avishkar Hyperloop, IIT Madras"
+  team: "Avishkar Hyperloop, IIT Madras"
+  description: "A pod moving through a closed tube pushes the air ahead of it, which adds drag. I designed a scheme that uses the tube meant for the opposite direction to relieve this piston effect, with no extra tube cost. Dynamic CFD showed a 30% drag reduction, and the design is covered by granted Indian patent 587506."
+  highlights: []
+  awards: []
+  tags: ["CFD", "Aerodynamics", "Hyperloop"]
+  links: []
+  note: ""
+  related_patents: ["587506"]
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: hyperloop-cooling
+  title: "Cooling inside a vacuum tube"
+  one_line: "A vacuum-compatible evaporative cooling system for hyperloop."
+  period: "Sep 2022 – Jul 2023"
+  start: "2022-09"
+  category: engineering
+  context: team
+  event: ""
+  org: "Avishkar Hyperloop, IIT Madras"
+  team: "Avishkar Hyperloop, IIT Madras"
+  description: "I designed a vacuum-compatible evaporative cooling system that uses the phase change of water to carry heat away. I ran experiments to find how much water has to evaporate to remove the required heat flux, and used thermal simulation to predict temperature profiles. Two cooling designs from this work are granted Indian patents."
+  highlights: []
+  awards: []
+  tags: ["Thermal design", "Evaporative cooling", "Experiments", "Hyperloop"]
+  links: []
+  note: ""
+  related_patents: ["578216", "566261"]
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: ceramic-biaxial-specimens
+  title: "Stress-optimized ceramic test specimens"
+  one_line: "Specimen geometry for biaxial testing of ceramics, and a one-step way to machine it."
+  period: "Mar 2022 – Dec 2022"
+  start: "2022-03"
+  category: engineering
+  context: research
+  event: ""
+  org: "IIT Madras"
+  team: ""
+  description: "I ran microstructure-based FEA of ceramic biaxial-test specimens and used topology and parametric optimization to reduce stress concentration. To make the optimized geometry, I developed a fabrication method that uses ultrasonic milling with a custom tool, turning a slow multi-step preparation into a single step. The method is covered by granted Indian patent 509345."
+  highlights: []
+  awards: []
+  tags: ["FEA", "Topology optimization", "Ceramics", "Manufacturing"]
+  links: []
+  note: ""
+  related_patents: ["509345"]
+  related_publications: ["pres-iim-2022"]
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: mycelium-production-line
+  title: "Mycelium production line"
+  one_line: "An automated line for a mycelium-based Styrofoam alternative."
+  period: "Jun 2020 – Aug 2021"
+  start: "2020-06"
+  category: engineering
+  context: industry
+  event: ""
+  org: "Innovante Engineering Solutions LLC"
+  team: ""
+  description: "I designed and built an automated system that processes crop stubble and fungal culture for a mycelium-based Styrofoam alternative. It reached 60 cubic feet per hour and replaced an 8-hour manual process."
+  highlights: []
+  awards: []
+  tags: ["Machine design", "Automation", "Biomaterials"]
+  links: []
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: diesel-emission-control
+  title: "Emission control for diesel generators"
+  one_line: "A catalytic-converter and wet-scrubber system, certified at 80% particulate removal."
+  period: "Jun 2019 – Apr 2020"
+  start: "2019-06"
+  category: engineering
+  context: industry
+  event: ""
+  org: "Chakr Innovation"
+  team: ""
+  description: "At Chakr Innovation I designed and developed a catalytic-converter and wet-scrubber emission-control system for diesel generators, from concept through government certification. A government agency certified it at 80% particulate-matter removal. I am an inventor on granted Indian patent 415696, an integrated safety unit for hot flue gases."
+  highlights: []
+  awards: []
+  tags: ["Product design", "Emission control", "Catalytic converter", "Wet scrubber"]
+  links: []
+  note: ""
+  related_patents: ["415696"]
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: baja-roll-cage-master-cylinder
+  title: "Baja SAE roll cage and brake master cylinder"
+  one_line: "An off-road vehicle frame designed from ergonomic data, and a lighter, cheaper plastic master cylinder."
+  period: "Jan 2016 – May 2019"
+  start: "2016-01"
+  category: engineering
+  context: team
+  event: ""
+  org: "Team Jatayu, Baja SAE, MAIT Delhi"
+  team: "Team Jatayu"
+  description: "As Head of Design for Team Jatayu, I designed the vehicle's roll cage from ergonomic data (RULA analysis) and led CAD- and FEA-based optimization of its components. For my B.Tech. project I redesigned the brake master cylinder in glass-filled nylon for injection molding, making it 40% lighter and 50% cheaper. The team placed in the top 10 in design at Baja SAE in 2019."
+  highlights: []
+  awards: ["Top 10 in design, Baja SAE 2019", "1st place, ESI 2018"]
+  tags: ["CAD", "FEA", "Vehicle design", "Ergonomics", "Injection molding"]
+  links: []
+  note: ""
+  related_patents: []
+  related_publications: ["paper-ijmer-2020"]
+  featured: false
+  image: ""
+  image_alt: ""
+
+# ---------- Course projects (team-based) ----------
+- slug: ppar-gnn-few-shot
+  title: "Few-shot GNN classification of PPARγ ligand function"
+  one_line: "Graph and hypergraph encoders with a prototypical network to tell agonists from antagonists."
+  period: "Fall 2025"
+  start: "2025-08"
+  category: course
+  context: course
+  event: "CSE 8803 ML for Graphs, Georgia Tech"
+  org: "Georgia Tech"
+  team: "Team project"
+  description: "We combined ligand atom-graph and pharmacophore-hypergraph encoders (GINE), state-conditioned pocket residue graphs (GATv2 with FiLM) and a prototypical network for few-shot agonist versus antagonist classification. On 49.6k ligands, the binder-versus-decoy AUC was 0.89."
+  highlights: []
+  awards: []
+  tags: ["Graph neural networks", "Few-shot learning", "Molecular ML"]
+  links: []
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: cyber-sird
+  title: "Cyber-SIRD: modeling malware spread"
+  one_line: "An epidemic model of malware that spreads through removable devices."
+  period: "Spring 2025"
+  start: "2025-01"
+  category: course
+  context: course
+  event: "CSE 6730 Modeling & Simulation, Georgia Tech"
+  org: "Georgia Tech"
+  team: "Team project"
+  description: "We built a SIRD model of malware spread that includes removable devices, derived R₀ from the next-generation matrix and analyzed its stability. We then extended it to a graph of countries with policy controllers."
+  highlights: []
+  awards: []
+  tags: ["Modeling and simulation", "Epidemic models", "Dynamical systems"]
+  links: []
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: bird-call-classification
+  title: "Bird-call classification"
+  one_line: "Comparing signal features and pretrained audio models on BirdCLEF 2024."
+  period: "Fall 2024"
+  start: "2024-08"
+  category: course
+  context: course
+  event: "CSE/ISyE 6740 Computational Data Analysis, Georgia Tech"
+  org: "Georgia Tech"
+  team: "Team project"
+  description: "We compared FFT features, wav2vec 2.0, the Audio Spectrogram Transformer and a mel-spectrogram EfficientNet on BirdCLEF 2024 (9,386 clips, 89 species). The best model reached 83.2% accuracy."
+  highlights: []
+  awards: []
+  tags: ["Audio classification", "Transformers", "Deep learning"]
+  links: []
+  note: ""
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""

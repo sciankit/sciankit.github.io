@@ -1,0 +1,100 @@
+---
+layout: default
+serif: true
+scripts:
+  - /assets/js/blog.js
+---
+{%- comment -%}
+  Blog post. Ownership: blog. How to write a post: docs/blog.md; every option: docs/post-template.md.
+  Front matter read here:
+    title             h1 (required)
+    description       one sentence under the title; also the meta/feed summary
+    tags              list; shown above the title, each links to /blog/tags/#<slug>
+    last_modified_at  optional "Updated" date (also used by the feed and SEO tags)
+    cover             optional {src, alt, width, height, caption} image under the title block
+    toc               true adds a "Contents" box built from the h2 and h3 headings
+    math              true loads KaTeX (handled by head.html)
+  `serif: true` above loads Source Serif 4 for the body; `scripts` adds the copy buttons and
+  heading anchors (blog.js).
+{%- endcomment -%}
+{%- capture _bp_min -%}{% include blog/reading-time.html html=content %}{%- endcapture -%}
+{%- assign _bp_profile = site.data.profile -%}
+<article class="post container container--prose" aria-labelledby="post-title">
+  <header class="post-header">
+    {%- if page.tags.size > 0 %}
+    <div class="post-tags">
+      <ul class="post-eyebrow" aria-label="Tags">
+        {%- for _bp_t in page.tags %}
+        <li><a href="{{ '/blog/tags/' | relative_url }}#{{ _bp_t | slugify }}">{{ _bp_t | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    <h1 class="post-title" id="post-title">{{ page.title | escape }}</h1>
+    {%- if page.description and page.description != "" %}
+    <p class="post-lede">{{ page.description | escape }}</p>
+    {%- endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{{ _bp_min | strip }} min read</span>
+      {%- if page.last_modified_at %}
+      <span aria-hidden="true">&middot;</span>
+      <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %b %Y" }}</time></span>
+      {%- endif %}
+    </p>
+  </header>
+
+  {%- if page.cover and page.cover.src %}
+  <figure class="post-cover">
+    <img src="{{ page.cover.src | relative_url }}"{% if page.cover.width %} width="{{ page.cover.width }}"{% endif %}{% if page.cover.height %} height="{{ page.cover.height }}"{% endif %} alt="{{ page.cover.alt | escape }}" fetchpriority="high" decoding="async">
+    {%- if page.cover.caption and page.cover.caption != "" %}
+    <figcaption>{{ page.cover.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- endif %}
+
+  {%- if page.toc %}
+  {%- capture _bp_toc %}{% include blog/toc.html html=content %}{% endcapture %}
+  {%- assign _bp_toc = _bp_toc | strip %}
+  {%- if _bp_toc != "" %}
+  <nav class="post-toc" aria-label="Contents">
+    <details open>
+      <summary>Contents {% include icon.html name="chevron" class="post-toc__icon" %}</summary>
+      {{ _bp_toc }}
+    </details>
+  </nav>
+  {%- endif %}
+  {%- endif %}
+
+  <div class="post-body prose">
+{{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-contact">Questions or corrections? Email me at <a href="mailto:{{ _bp_profile.email }}">{{ _bp_profile.email }}</a>.</p>
+    {%- if page.previous or page.next %}
+    <nav class="post-nav" aria-label="More posts">
+      <ul class="post-nav__list">
+        {%- if page.previous %}
+        <li class="post-nav__item post-nav__item--prev">
+          <a class="post-nav__link" href="{{ page.previous.url | relative_url }}" rel="prev">
+            <span class="post-nav__label"><span class="arrow" aria-hidden="true">&larr;</span> Previous post</span>
+            <span class="post-nav__title">{{ page.previous.title | escape }}</span>
+          </a>
+        </li>
+        {%- endif %}
+        {%- if page.next %}
+        <li class="post-nav__item post-nav__item--next">
+          <a class="post-nav__link" href="{{ page.next.url | relative_url }}" rel="next">
+            <span class="post-nav__label">Next post <span class="arrow" aria-hidden="true">&rarr;</span></span>
+            <span class="post-nav__title">{{ page.next.title | escape }}</span>
+          </a>
+        </li>
+        {%- endif %}
+      </ul>
+    </nav>
+    {%- endif %}
+    <p class="post-back"><a class="arrow-link arrow-link--back" href="{{ '/blog/' | relative_url }}"><span class="arrow" aria-hidden="true">&larr;</span> Back to blog</a></p>
+  </footer>
+</article>

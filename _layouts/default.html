@@ -1,0 +1,20 @@
+<!doctype html>
+{%- comment -%}
+  Base frame for every page: head, skip link, header, <main id="main">, footer.
+  Ownership: core. Child layouts render inside <main>.
+  Front matter hooks: body_class (extra class on <body>), plus the head.html hooks
+  (math, serif, scripts).
+{%- endcomment %}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}" class="no-js">
+<head>
+{% include head.html %}
+</head>
+<body class="layout-{{ page.layout | default: 'none' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" class="site-main" tabindex="-1">
+{{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

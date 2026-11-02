@@ -1,0 +1,157 @@
+---
+layout: page
+title: "CV"
+description: "Curriculum vitae of Ankit Bansal: education, research and engineering experience, granted patents, awards and skills."
+permalink: /cv/
+prose: false
+lede: "A short web version of my CV. The full version is a PDF."
+# Ownership: pages. Built from _data/ (education, experience, publications, patents, awards,
+# skills, profile). Keep id="patents" on the patent section (the home page links to it).
+# No PDF iframe: the PDF is a download link on every screen size.
+---
+{%- assign prof = site.data.profile -%}
+{%- assign exp = site.data.experience -%}
+{%- assign pubs = site.data.publications -%}
+
+<div class="cv-download">
+  <div class="cv-download__text">
+    <p class="cv-download__title">Full CV</p>
+    <p class="cv-download__meta">PDF &middot; {{ prof.cv.pages }} pages &middot; updated <time datetime="{{ prof.cv.updated }}">{{ prof.cv.updated_label | escape }}</time></p>
+  </div>
+  <ul class="btn-row cv-download__actions">
+    <li><a class="btn btn--primary" href="{{ prof.cv.pdf | relative_url }}">{% include icon.html name="download" %}<span>Download CV (PDF)</span></a></li>
+    <li><a class="btn" href="mailto:{{ prof.email }}">{% include icon.html name="email" %}Email</a></li>
+    <li><a class="btn" href="{{ prof.links.github }}">{% include icon.html name="github" %}GitHub</a></li>
+    <li><a class="btn" href="{{ prof.links.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a></li>
+  </ul>
+</div>
+
+<nav class="pages-toc" aria-label="On this page">
+  <ul>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research-experience">Research</a></li>
+    <li><a href="#industry">Industry</a></li>
+    <li><a href="#leadership">Engineering teams</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<section class="section cv-section" id="education" aria-labelledby="education-title">
+  <h2 class="section-title" id="education-title">Education</h2>
+  <ol class="timeline">
+    {%- for e in site.data.education %}
+    <li class="timeline__item">
+      <p class="timeline__date">{{ e.period | escape }}</p>
+      <div class="timeline__body">
+        <h3 class="entry__title">{{ e.degree | escape }}, {{ e.field | escape }}</h3>
+        <p class="cv-org">{{ e.institution | escape }} <span class="cv-org__place">&middot; {{ e.location | escape }}</span></p>
+        <dl class="cv-facts">
+          {%- if e.research != "" %}
+          <div><dt>{{ e.research_label | escape }}</dt><dd>{{ e.research | escape }}</dd></div>
+          {%- endif %}
+          {%- if e.advisors.size > 0 %}
+          <div><dt>{% if e.advisors.size == 1 %}Advisor{% else %}Advisors{% endif %}</dt><dd>{{ e.advisors | join: "; " | escape }}</dd></div>
+          {%- endif %}
+          {%- for n in e.notes %}
+          <div><dt>Status</dt><dd>{{ n | escape }}</dd></div>
+          {%- endfor %}
+          {%- if e.coursework.size > 0 %}
+          <div><dt>Coursework</dt><dd><ul class="tag-list">{% for c in e.coursework %}<li class="tag">{{ c | escape }}</li>{% endfor %}</ul></dd></div>
+          {%- endif %}
+        </dl>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="section cv-section" id="research-experience" aria-labelledby="research-experience-title">
+  <h2 class="section-title" id="research-experience-title">Research experience</h2>
+  <ol class="timeline">
+    {%- for x in exp.research %}
+    {% include pages/timeline-item.html item=x %}
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="section cv-section" id="industry" aria-labelledby="industry-title">
+  <h2 class="section-title" id="industry-title">Industry experience</h2>
+  <ol class="timeline">
+    {%- for x in exp.industry %}
+    {% include pages/timeline-item.html item=x %}
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="section cv-section" id="leadership" aria-labelledby="leadership-title">
+  <h2 class="section-title" id="leadership-title">Engineering teams and leadership</h2>
+  <ol class="timeline">
+    {%- for x in exp.leadership %}
+    {% include pages/timeline-item.html item=x %}
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="section cv-section" id="publications" aria-labelledby="publications-title">
+  <h2 class="section-title" id="publications-title">Manuscripts and papers</h2>
+  <ol class="entry-list pubs-list cv-pubs">
+    {%- for m in pubs.manuscripts %}
+    {% include pages/pub-entry.html pub=m %}
+    {%- endfor %}
+    {%- for m in pubs.earlier_papers %}
+    {% include pages/pub-entry.html pub=m %}
+    {%- endfor %}
+  </ol>
+  <div class="section-foot">
+    <a class="arrow-link" href="{{ '/publications/' | relative_url }}#presentations">{{ pubs.presentations | size }} talks and posters <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="arrow-link" href="{{ '/publications/' | relative_url }}">All publications <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="section cv-section" id="patents" aria-labelledby="patents-title">
+  <h2 class="section-title" id="patents-title">Granted patents (India) <span class="pages-count">{{ site.data.patents | size }}</span></h2>
+  {% include pages/patent-list.html %}
+</section>
+
+<section class="section cv-section" id="awards" aria-labelledby="awards-title">
+  <h2 class="section-title" id="awards-title">Honors and awards</h2>
+  {%- comment -%} Years newest first; items without a year come last, labelled by year_label. {%- endcomment -%}
+  {%- assign award_years = site.data.awards | group_by: "year" %}
+  {%- assign award_dated = award_years | where_exp: "g", "g.name != ''" %}
+  {%- assign award_undated = award_years | where_exp: "g", "g.name == ''" %}
+  {%- assign award_groups = award_dated | concat: award_undated %}
+  <ol class="dated-list dated-list--divided cv-awards">
+    {%- for y in award_groups %}
+    <li>
+      {%- if y.name != "" %}
+      <time class="dated-list__date" datetime="{{ y.name }}">{{ y.name }}</time>
+      {%- else %}
+      <span class="dated-list__date">{{ y.items.first.year_label | default: "Other" | escape }}</span>
+      {%- endif %}
+      <ul class="cv-awards__items">
+        {%- for a in y.items %}
+        <li>
+          <p class="cv-awards__title">{{ a.title | escape }}{% if a.team %} <span class="badge badge--outline">Team</span>{% endif %}</p>
+          <p class="cv-awards__event">{{ a.event | escape }}{% if a.detail != "" %} &middot; {{ a.detail | escape | replace: "₂", "<sub>2</sub>" }}{% endif %}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="section cv-section" id="skills" aria-labelledby="skills-title">
+  <h2 class="section-title" id="skills-title">Skills</h2>
+  <dl class="cv-skills">
+    {%- for g in site.data.skills %}
+    <div class="cv-skills__row">
+      <dt>{{ g.group | escape }}</dt>
+      <dd><ul class="tag-list">{% for s in g.items %}<li class="tag">{{ s | escape }}</li>{% endfor %}</ul></dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>

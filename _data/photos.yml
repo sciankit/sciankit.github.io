@@ -1,0 +1,73 @@
+# Photo albums and photos for /photos/ and the home-page photo strip.
+# Ownership: gallery. How to add photos: docs/photos.md.
+#
+# The easy way to add a photo is the script, which resizes it, strips EXIF/GPS data
+# and appends the entry below for you:
+#   ~/.local/bin/uv run --with pillow --with ruamel.yaml python scripts/add_photos.py \
+#       ~/Pictures/trip/IMG_2041.jpg --album life-travel --title "Piedmont Park in snow" \
+#       --caption "Piedmont Park after the first snow of the year." \
+#       --alt "A snow-covered lawn with bare trees and the Midtown skyline behind them."
+#
+# albums: shown in this order (filter chips and sections on /photos/). An album with no photos
+#   is left out of the page until it has one, so empty albums below are safe to keep.
+#   slug         lower-case id; used in the URL (/photos/#tools) and by photos[].album
+#   title        album name
+#   description  one short sentence (plain text)
+#   location     optional place shown in the album meta line, or ""
+#   cover        optional `file` of the photo to show first in the album, or ""
+#
+# photos: any order; pages sort them newest first by `date`.
+#   file         web JPEG, longest side 2000px (lightbox and no-JS link)
+#   webp         same image as WebP (used by the lightbox)
+#   thumb        JPEG thumbnail for the grids (fills a 600x450 cell)
+#   width        pixel size of `file`
+#   height
+#   alt          what the image shows, for screen readers (required)
+#   title        optional short label shown under the thumbnail in the grid (one line)
+#   caption      one or two sentences: shown in the full-screen viewer, and in the grid when
+#                there is no title
+#   album        slug of an album above
+#   date         "YYYY-MM-DD" (the script reads it from EXIF when it can)
+#   location     optional place, e.g. "Atlanta, GA", or ""
+# Paths have no baseurl; templates add it with relative_url.
+
+albums:
+  - slug: tools
+    title: "Tools"
+    description: "Screenshots of StressLoop's 3D stress viewer."
+    location: ""
+    cover: "/assets/photos/tools/stressloop-wall-bracket.jpg"
+  - slug: engineering
+    title: "Engineering"
+    description: "Hardware and team projects from my years in mechanical design."
+    location: ""
+    cover: ""
+  - slug: life-travel
+    title: "Life & travel"
+    description: "Conferences, trips and life outside the lab."
+    location: ""
+    cover: ""
+
+photos:
+  - file: "/assets/photos/tools/stressloop-wall-bracket.jpg"
+    webp: "/assets/photos/tools/stressloop-wall-bracket.webp"
+    thumb: "/assets/photos/tools/stressloop-wall-bracket-thumb.jpg"
+    width: 2000
+    height: 1500
+    title: "StressLoop: wall bracket, von Mises stress"
+    alt: "3D view of an L-shaped bracket shaded by stress, from dark blue (low) to green and yellow (higher) along the top of the arm near the wall. An orange arrow presses down on the end of the arm. A color scale in the corner runs from 0 to 184 MPa."
+    caption: "StressLoop's 3D viewer: von Mises stress in an Al 6061 wall bracket under a 2 kN shelf load. In the rule-based baseline mode, four CAD-to-FEA passes reached a passing design at 97% of the allowable stress."
+    album: "tools"
+    date: "2026-10-31"
+    location: ""
+  - file: "/assets/photos/tools/stressloop-tension-tab.jpg"
+    webp: "/assets/photos/tools/stressloop-tension-tab.webp"
+    thumb: "/assets/photos/tools/stressloop-tension-tab-thumb.jpg"
+    width: 2000
+    height: 1500
+    title: "StressLoop: tension tab with a hole"
+    alt: "3D view of a flat rectangular plate with a hole in the middle, held at one end (green box) and pulled from the other (orange arrow). The plate is mostly blue, and the stress rises to orange and red at the sides of the hole. A color scale runs from 0 to 237 MPa."
+    caption: "StressLoop's 3D viewer: von Mises stress in an S355 steel tension tab with a 12 mm hole under a 20 kN pull. Stress peaks at the edge of the hole. The baseline mode reached a passing design in two passes, at 95% of the allowable stress."
+    album: "tools"
+    date: "2026-10-31"
+    location: ""

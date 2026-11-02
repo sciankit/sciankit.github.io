@@ -1,0 +1,41 @@
+{%- comment -%}
+  One manuscript or paper (an <li class="entry">) from _data/publications.yml: the status badge in the
+  meta column (from 640px), then title, authors, venue and an optional related-theme line.
+  Usage: {% include pages/pub-entry.html pub=m anchor=true related=true %}
+    anchor   true to set id="<pub.id>" (Publications page; Research and Projects link to it)
+    related  true to add a line linking the related research theme or project
+  Unpublished work: title, authors and status only. No numbers, PDFs or figures.
+  Ownership: pages.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+<li class="entry pubs-entry"{% if include.anchor %} id="{{ pub.id }}"{% endif %}>
+  <div class="pubs-entry__meta">
+    <span class="badge">{{ pub.status | escape }}</span>
+  </div>
+  <div class="pubs-entry__body">
+    <h3 class="entry__title">{{ pub.title | escape | replace: "₂", "<sub>2</sub>" }}</h3>
+    <p class="entry__authors">{% include pages/authors.html authors=pub.authors %}</p>
+    {%- capture _meta -%}
+      {%- if pub.venue and pub.venue != "" -%}<span class="entry__venue">{{ pub.venue | escape }}</span>{%- endif -%}
+      {%- if pub.year -%}{%- if pub.venue and pub.venue != "" %} &middot; {% endif -%}{{ pub.year }}{%- endif -%}
+      {%- if pub.note and pub.note != "" -%}{%- if pub.year or pub.venue != "" %} &middot; {% endif -%}{{ pub.note | escape }}{%- endif -%}
+    {%- endcapture -%}
+    {%- assign _meta = _meta | strip -%}
+    {%- if _meta != "" %}
+    <p class="entry__meta">{{ _meta }}</p>
+    {%- endif %}
+    {%- if include.related %}
+      {%- if pub.research and pub.research != "" %}
+        {%- assign _r = site.data.research | where: "slug", pub.research | first -%}
+        {%- if _r %}
+    <p class="entry__meta pubs-related">Research theme: <a href="{{ '/research/' | relative_url }}#{{ _r.slug }}">{{ _r.title | escape }}</a></p>
+        {%- endif %}
+      {%- elsif pub.project and pub.project != "" %}
+        {%- assign _p = site.data.projects | where: "slug", pub.project | first -%}
+        {%- if _p %}
+    <p class="entry__meta pubs-related">Project: <a href="{{ '/projects/' | relative_url }}#{{ _p.slug }}">{{ _p.title | escape }}</a></p>
+        {%- endif %}
+      {%- endif %}
+    {%- endif %}
+  </div>
+</li>

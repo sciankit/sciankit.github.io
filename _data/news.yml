@@ -1,0 +1,91 @@
+# Dated news items, newest first. Field reference: _data/README.md
+# date is "YYYY-MM" for sorting; show date_label (Jekyll's date filter cannot parse "YYYY-MM").
+
+- date: "2026-10"
+  date_label: "Oct 2026"
+  type: hackathon
+  text: "With S. Cha and P. Oza, I built Paper2Structure at the 2026 Open Scientific Intelligence Hackathon: LLM agents that turn a materials paper into simulation-ready atomic structures."
+  project: paper2structure
+  link: "https://github.com/sj-cha/paper2structure"
+  link_label: "Code"
+
+- date: "2026-10"
+  date_label: "Oct 2026"
+  type: project
+  text: "I built StressLoop, which writes CAD code for a load-bearing part, checks it with CalculiX FEA and revises the design. Results so far come from its rule-based baseline; the LLM designer is next."
+  project: stressloop
+
+- date: "2026-07"
+  date_label: "Jul 2026"
+  type: paper
+  text: "A co-authored manuscript on voltage-driven nitrate reduction by metalloporphyrins was submitted to the *Journal of the American Chemical Society* and is under review."
+  publication: ms-jacs-nitrate
+
+- date: "2026-05"
+  date_label: "May 2026"
+  type: award
+  text: "My poster on a constant-potential machine learning force field for electrochemical interfaces won the Best Poster Award at the COPE Spring Workshop & Annual Pritchett Lecture, Georgia Tech."
+  publication: pres-cope-2026
+
+- date: "2026-04"
+  date_label: "Apr 2026"
+  type: patent
+  text: "Indian patent 587506 was granted for the Hyperloop Transport System, which uses the opposite-direction tube to reduce the piston effect."
+  patent: "587506"
+
+- date: "2026-03"
+  date_label: "Mar 2026"
+  type: talk
+  text: "I gave a talk and a poster on a constant-potential machine learning force field for electrochemical interfaces at ACS Spring 2026 in Atlanta."
+  publication: pres-acs-2026
+
+- date: "2026-03"
+  date_label: "Mar 2026"
+  type: award
+  text: "My poster on grand-canonical charge equilibration (GC-QEq) won the Best Poster Award at the 25th Annual Southeastern Catalysis Society Symposium in Blacksburg, VA."
+  publication: pres-secs-2026
+
+- date: "2026-02"
+  date_label: "Feb 2026"
+  type: hackathon
+  text: "MoodLens, a team project at the Hacklethics hackathon, screens for early mental-health risk from wearable signals and message sentiment."
+  project: moodlens
+  link: "https://mymoodlens.vercel.app"
+  link_label: "Live demo"
+
+- date: "2026-01"
+  date_label: "Jan 2026"
+  type: patent
+  text: "Indian patent 578216 was granted for a cooling apparatus for vacuum-tube transport systems."
+  patent: "578216"
+
+- date: "2025-06"
+  date_label: "Jun 2025"
+  type: poster
+  text: "I presented a poster benchmarking constant-potential DFT methods for catalysis at the North American Catalysis Society Meeting (NAM29) in Atlanta."
+  publication: pres-nam29-2025
+
+- date: "2025-05"
+  date_label: "May 2025"
+  type: patent
+  text: "Indian patent 566261 was granted for an evaporative-assisted phase-change microchannel cooling system."
+  patent: "566261"
+
+- date: "2025-04"
+  date_label: "Apr 2025"
+  type: award
+  text: "My poster benchmarking constant-potential DFT methods on MoS₂ won 1st place in the First-Year Graduate category at the 12th Annual Materials Research Society Poster Competition."
+  publication: pres-mrs-2025
+
+- date: "2025-04"
+  date_label: "Apr 2025"
+  type: hackathon
+  text: "Our team of four won four awards at the ImmerseGT 2025 XR hackathon for Running Buddy, a mixed-reality running pacer for Snap Spectacles."
+  project: running-buddy
+  link: "https://devpost.com/software/running-buddy"
+  link_label: "Devpost"
+
+- date: "2024-08"
+  date_label: "Aug 2024"
+  type: milestone
+  text: "I started my PhD in Computational Science and Engineering at Georgia Tech."

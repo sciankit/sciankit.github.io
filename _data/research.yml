@@ -1,0 +1,73 @@
+# Research themes, current PhD work first. Field reference: _data/README.md
+# outputs reference publications.yml entries by id; the exact title is repeated for readability.
+# Unpublished work is described qualitatively only.
+
+- slug: gc-qeq
+  title: "Machine-learned potentials for electrochemical interfaces"
+  period: "2024 – present"
+  start: "2024-08"
+  where: "Georgia Tech"
+  featured: true
+  card_title: "GC-QEq: an ML potential at fixed electrode potential"
+  one_line: "A grand-canonical ML interatomic potential that adds charge equilibration and Ewald electrostatics to a fine-tuned MatterSim network, so atomic charges respond to the electrode potential."
+  card_note: "First-author manuscript in preparation · two Best Poster Awards, 2026"
+  summary: "Standard short-range ML potentials miss long-range electrostatics and cannot hold an electrode at a fixed potential, yet both matter at an electrode–electrolyte interface. I am developing GC-QEq, a grand-canonical ML interatomic potential that adds a charge-equilibration layer with Ewald electrostatics to a fine-tuned MatterSim graph network, so the model solves for atomic charges at a fixed electrode potential. Trained on ab initio molecular dynamics data, it matches the reference energies and forces closely and runs interface simulations far faster than DFT."
+  methods: ["PyTorch", "Graph neural networks", "MatterSim fine-tuning", "Charge equilibration (QEq)", "Ewald summation", "Ab initio molecular dynamics"]
+  outputs:
+    - id: ms-gcqeq
+      title: "Grand-Canonical Machine-Learned Interatomic Potential for Electrode-Electrolyte Interface"
+    - id: pres-cope-2026
+      title: "Constant-Potential Machine Learning Force Field for Electrochemical Interfaces"
+    - id: pres-acs-2026
+      title: "Constant-Potential Machine Learning Force Field for Electrochemical Interfaces"
+    - id: pres-secs-2026
+      title: "Grand-Canonical Charge Equilibration (GC-QEq)"
+
+- slug: constant-potential-dft
+  title: "Where constant-potential DFT breaks down"
+  period: "2024 – present"
+  start: "2024-08"
+  where: "Georgia Tech"
+  featured: true
+  card_title: "Where constant-potential DFT breaks down"
+  one_line: "A benchmark of constant-potential DFT methods on MoS₂ that finds where the approximation holds and where it fails."
+  card_note: "First-author manuscript in preparation · 1st-place poster, first-year graduate category, 2025"
+  summary: "Electrochemical reactions run at a fixed electrode potential, and constant-potential DFT methods try to model that directly. I am benchmarking these methods on MoS₂ to find where the constant-potential approximation holds and where it breaks down."
+  methods: ["Constant-potential DFT", "Density functional theory", "Electrocatalysis"]
+  outputs:
+    - id: ms-constant-potential-mos2
+      title: "Where constant-potential approximation break down: Insights from MoS₂"
+    - id: pres-nam29-2025
+      title: "Benchmarking Constant-Potential DFT Methods for Catalysis"
+    - id: pres-mrs-2025
+      title: "Benchmarking Constant-Potential DFT Methods on MoS₂"
+
+- slug: electrocatalysis-mechanisms
+  title: "Reaction mechanisms in electrocatalysis"
+  period: "2024 – present"
+  start: "2024-08"
+  where: "Georgia Tech"
+  summary: "I use DFT to work out reaction mechanisms for electrocatalysis. This covers acidic CO₂ electroreduction at non-zero-valent metal centers, voltage-driven nitrate reduction by metalloporphyrins, and oxygen evolution on high-entropy perovskite oxides. The first two are co-authored manuscripts with collaborators; the third is a first-author manuscript in preparation."
+  methods: ["Density functional theory", "Reaction mechanism analysis", "CO₂ reduction", "Nitrate reduction", "Oxygen evolution"]
+  outputs:
+    - id: ms-acs-catal-co2
+      title: "Metal Cation-Free, Acidic CO₂ Electroreduction Enabled by Non-Zero-Valent Metal Centres"
+    - id: ms-jacs-nitrate
+      title: "Voltage-Driven Molecular (Photo)Electrocatalysis of Nitrate Reduction by Metalloporphyrins"
+    - id: ms-oer-hepo
+      title: "Unveiling the Reaction Mechanisms of Oxygen Evolution on High-Entropy Perovskite Oxides"
+
+- slug: 2d-materials-dft
+  title: "2D materials and DFT+U for catalysis"
+  period: "2021 – 2024"
+  start: "2021-08"
+  where: "IIT Madras and Harish-Chandra Research Institute (M.S.)"
+  summary: "For my M.S. I ran a high-throughput DFT study of Bi-based 2D Janus materials, writing Bash and Python workflows to automate pre- and post-processing, and analyzed their band structure, Rashba splitting and hydrogen-evolution activity. I also computed Hubbard U parameters by linear response and showed how DFT+U changes the predicted HER and NRR activity of single-atom-functionalized MoS₂."
+  methods: ["Density functional theory", "DFT+U", "Linear-response Hubbard U", "High-throughput workflows", "Python", "Bash"]
+  outputs:
+    - id: pres-icfm-2024
+      title: "Rashba Splitting and HER in Bi-Based 2D Janus Materials"
+    - id: pres-care-2023
+      title: "Effect of DFT+U on Catalytic Properties"
+    - id: pres-eester-2022
+      title: "Single-Atom-Functionalized Materials for Nitrogen Reduction"

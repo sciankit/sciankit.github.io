@@ -1,0 +1,29 @@
+{%- comment -%}
+  One post as a row of a dated list: date | title, one-line description, "N min read" and tags.
+  Use inside <ol class="dated-list dated-list--blog dated-list--divided dated-list--stack blog-list">.
+  Usage: {% include blog/post-row.html post=post %}   (title is an h3; pass heading="h2" to change)
+  compact=true drops the description and tags (used on the tag page, where they would repeat).
+  Ownership: blog.
+{%- endcomment -%}
+{%- assign _bpr = include.post -%}
+{%- assign _bpr_h = include.heading | default: "h3" -%}
+{%- capture _bpr_min -%}{% include blog/reading-time.html html=_bpr.content %}{%- endcapture -%}
+<li class="blog-row{% if include.compact == true %} blog-row--compact{% endif %}">
+  <time class="dated-list__date" datetime="{{ _bpr.date | date_to_xmlschema }}">{{ _bpr.date | date: "%-d %b %Y" }}</time>
+  <div class="blog-row__body">
+    <{{ _bpr_h }} class="blog-row__title"><a class="link-plain" href="{{ _bpr.url | relative_url }}">{{ _bpr.title | escape }}</a></{{ _bpr_h }}>
+    {%- if _bpr.description and _bpr.description != "" and include.compact != true %}
+    <p class="blog-row__desc">{{ _bpr.description | escape }}</p>
+    {%- endif %}
+    <div class="blog-row__meta">
+      <span class="blog-row__time">{{ _bpr_min | strip }} min read</span>
+      {%- if _bpr.tags.size > 0 and include.compact != true %}
+      <ul class="tag-list" aria-label="Tags">
+        {%- for _bpr_t in _bpr.tags %}
+        <li><a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ _bpr_t | slugify }}">{{ _bpr_t | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</li>

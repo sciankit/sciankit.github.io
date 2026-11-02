@@ -1,0 +1,95 @@
+---
+layout: page
+title: "Research"
+description: "Research by Ankit Bansal: machine-learned interatomic potentials for electrochemical interfaces, constant-potential DFT and computational electrocatalysis."
+permalink: /research/
+prose: false
+lede: "I simulate electrode–electrolyte interfaces, where reactions such as CO₂ and nitrate reduction take place."
+# Ownership: pages. Themes come from _data/research.yml (each keeps id="<slug>"; the home page
+# links to #gc-qeq and #constant-potential-dft). Outputs link to anchors on /publications/.
+# The intro restates _data/profile.yml and research.yml. No numbers from unpublished work.
+# "[advisors]" is replaced with the names in _data/profile.yml (advisors), so they live in one place.
+intro:
+  - "I am a PhD student in Computational Science and Engineering at Georgia Tech, advised by [advisors]. I build ML interatomic potentials that hold an electrode at a fixed potential, test where constant-potential DFT holds and where it fails, and use DFT to work out reaction mechanisms."
+  - "Before the PhD I worked as a mechanical engineer. During my M.S. at IIT Madras I moved to density functional theory and studied 2D materials for catalysis with DFT and DFT+U."
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign themes = site.data.research -%}
+{%- assign _advisors = site.data.profile.advisors | map: "name" | array_to_sentence_string | escape -%}
+
+<div class="research-intro">
+  <div class="research-intro__text">
+    {%- for para in page.intro %}
+    <p>{{ para | escape | replace: "[advisors]", _advisors }}</p>
+    {%- endfor %}
+    <nav class="research-jump" aria-label="Research themes">
+      <h2 class="eyebrow">Themes</h2>
+      <ol>
+        {%- for t in themes %}
+        <li><a href="#{{ t.slug }}">{{ t.title | escape }}</a> <span class="research-jump__period">{{ t.period | escape }}</span></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+  </div>
+  <aside class="research-interests" aria-labelledby="interests-title">
+    <h2 class="eyebrow" id="interests-title">Research interests</h2>
+    <ul>
+      {%- for i in site.data.profile.research_interests %}
+      <li>{{ i | escape | replace: "₂", "<sub>2</sub>" }}</li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</div>
+
+{%- for t in themes %}
+<section class="research-theme" id="{{ t.slug }}" aria-labelledby="{{ t.slug }}-title">
+  <div class="research-theme__meta">
+    <p class="research-theme__period">{{ t.period | escape }}</p>
+    <p class="research-theme__where">{{ t.where | escape }}</p>
+  </div>
+  <div class="research-theme__body">
+    <h2 class="research-theme__title" id="{{ t.slug }}-title">{{ t.title | escape }}</h2>
+    <p class="research-theme__summary">{{ t.summary | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: "₂", "<sub>2</sub>" }}</p>
+
+    {%- if t.methods.size > 0 %}
+    <h3 class="research-theme__label">Methods and tools</h3>
+    <ul class="tag-list">
+      {%- for m in t.methods %}
+      <li class="tag">{{ m | escape | replace: "₂", "<sub>2</sub>" }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if t.outputs.size > 0 %}
+    <h3 class="research-theme__label">Manuscripts and presentations</h3>
+    <ul class="research-outputs">
+      {%- for o in t.outputs %}
+        {%- assign ms = pubs.manuscripts | where: "id", o.id | first -%}
+        {%- assign pr = nil -%}
+        {%- unless ms -%}{%- assign pr = pubs.presentations | where: "id", o.id | first -%}{%- endunless %}
+      <li class="research-output">
+        {%- if ms %}
+        <p class="research-output__kind"><span class="badge">{{ ms.status | escape }}</span> <span>Manuscript{% if ms.first_author %}, first author{% endif %}</span></p>
+        <a class="research-output__title" href="{{ '/publications/' | relative_url }}#{{ ms.id }}">{{ ms.title | escape | replace: "₂", "<sub>2</sub>" }}</a>
+        {%- if ms.venue != "" %}
+        <p class="research-output__meta"><span class="entry__venue">{{ ms.venue | escape }}</span>{% if ms.year %} &middot; {{ ms.year }}{% endif %}</p>
+        {%- endif %}
+        {%- elsif pr %}
+        <p class="research-output__kind"><span>{{ pr.type | escape }}</span>{% if pr.award != "" %} <span class="badge badge--award">{% include icon.html name="award" %}{{ pr.award | escape }}</span>{% endif %}</p>
+        <a class="research-output__title" href="{{ '/publications/' | relative_url }}#{{ pr.id }}">{{ pr.title | escape | replace: "₂", "<sub>2</sub>" }}</a>
+        <p class="research-output__meta">{{ pr.event | escape }}{% if pr.location != "" %}, {{ pr.location | escape }}{% endif %} &middot; <time datetime="{{ pr.date }}">{{ pr.date_label | escape }}</time></p>
+        {%- else %}
+        <a class="research-output__title" href="{{ '/publications/' | relative_url }}">{{ o.title | escape }}</a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}
+
+<div class="section-foot research-foot">
+  <a class="arrow-link" href="{{ '/publications/' | relative_url }}">All publications and presentations <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  <a class="arrow-link" href="{{ '/projects/' | relative_url }}">Projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div>

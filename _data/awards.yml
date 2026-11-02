@@ -1,0 +1,82 @@
+# Honors and awards, newest first. Field reference: _data/README.md
+# team: true marks a team result. year is empty when the source gives no year; year_label is
+# then shown in the date column instead (the CV page lists undated items last).
+
+- year: 2026
+  title: "Best Poster Award"
+  event: "COPE Spring Workshop & Annual Pritchett Lecture, Georgia Tech"
+  detail: "Constant-potential machine learning force field for electrochemical interfaces"
+  team: false
+
+- year: 2026
+  title: "Best Poster Award"
+  event: "25th Annual Southeastern Catalysis Society Symposium"
+  detail: "Grand-canonical charge equilibration (GC-QEq)"
+  team: false
+
+- year: 2025
+  title: "1st place, First-Year Graduate category"
+  event: "12th Annual Materials Research Society Poster Competition"
+  detail: "Benchmarking constant-potential DFT methods on MoS₂"
+  team: false
+
+- year: 2025
+  title: "Four hackathon awards for Running Buddy"
+  event: "ImmerseGT 2025 XR hackathon, Georgia Tech"
+  detail: "Gaming, Health & Fitness Track winner; Meshy GenAI 3D Excellence Track winner; Snap AR Track honorable mention; MLH Best .Tech Domain Name"
+  team: true
+
+- year: 2023
+  title: "Top 5"
+  event: "European Hyperloop Week 2023, University of Edinburgh"
+  detail: "Avishkar Hyperloop, IIT Madras"
+  team: true
+
+- year: 2022
+  title: "Top 5"
+  event: "European Hyperloop Week 2022, TU Delft"
+  detail: "Avishkar Hyperloop, IIT Madras"
+  team: true
+
+- year: 2022
+  title: "Grant of Rs 8.34 crore from RDSO (Indian Railways)"
+  event: "Avishkar Hyperloop, IIT Madras"
+  detail: "For hyperloop technologies, including the 400 m vacuum-tube test facility"
+  team: true
+
+- year:
+  year_label: "M.S."
+  title: "Visiting Scholar Fellowship"
+  event: "Harish-Chandra Research Institute (HRI)"
+  detail: "During the M.S."
+  team: false
+
+- year: 2019
+  title: "Top 10 in design"
+  event: "Baja SAE 2019, international design event (Tennessee, USA)"
+  detail: "Team Jatayu, MAIT Delhi"
+  team: true
+
+- year: 2018
+  title: "Certified SolidWorks Professional (CSWP)"
+  event: "Dassault Systèmes"
+  detail: ""
+  team: false
+
+- year: 2018
+  title: "1st place"
+  event: "ESI 2018"
+  detail: "Team Jatayu, MAIT Delhi"
+  team: true
+
+- year: 2018
+  title: "CAE and Design awards"
+  event: "FMAE 2018"
+  detail: "Team Jatayu, MAIT Delhi"
+  team: true
+
+- year: 2017
+  title: "6th place"
+  event: "Baja SAE India 2017"
+  detail: "Team Jatayu, MAIT Delhi"
+  team: true

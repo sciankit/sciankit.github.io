@@ -1,0 +1,16 @@
+# Skill groups, in display order. Field reference: _data/README.md
+
+- group: "Machine learning and AI"
+  items: ["PyTorch", "Graph neural networks", "MLIP fine-tuning (MatterSim)", "ML surrogates", "LLM agents", "Pydantic AI", "pydantic-graph", "scikit-learn"]
+
+- group: "Atomistic simulation"
+  items: ["DFT", "Constant-potential DFT", "DFT+U", "VASP", "Quantum ESPRESSO", "Molecular dynamics"]
+
+- group: "Engineering simulation"
+  items: ["FEA", "Abaqus", "Ansys", "HyperWorks", "CalculiX", "CFD", "OpenFOAM"]
+
+- group: "CAD and meshing"
+  items: ["SolidWorks (CSWP)", "Fusion 360", "CATIA", "AutoCAD", "CadQuery / OpenCascade", "gmsh"]
+
+- group: "Programming"
+  items: ["Python", "Bash", "C", "Fortran", "MATLAB", "FastAPI", "three.js"]

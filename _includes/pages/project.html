@@ -1,0 +1,125 @@
+{%- comment -%}
+  One project from _data/projects.yml as a row on /projects/ (an <li> holding an
+  <article id="<slug>">; the home page links to /projects/#<slug>).
+  Usage: {% include pages/project.html proj=p %}
+  Ownership: pages.
+{%- endcomment -%}
+{%- assign proj = include.proj -%}
+{%- case proj.context -%}
+  {%- when "personal" -%}{%- assign _ctx = "Personal project" -%}
+  {%- when "hackathon" -%}{%- assign _ctx = "Hackathon" -%}
+  {%- when "team" -%}{%- assign _ctx = "Team project" -%}
+  {%- when "industry" -%}{%- assign _ctx = "Industry" -%}
+  {%- when "research" -%}{%- assign _ctx = "Research" -%}
+  {%- when "course" -%}{%- assign _ctx = "Course project" -%}
+  {%- else -%}{%- assign _ctx = "Project" -%}
+{%- endcase -%}
+{%- capture _facts -%}
+  {%- if proj.event != "" -%}{{ proj.event | escape }}{%- elsif proj.org != "" -%}{{ proj.org | escape }}{%- endif -%}
+  {%- if proj.team != "" -%}
+    {%- unless proj.org contains proj.team -%}
+      {%- if proj.event != "" or proj.org != "" %} &middot; {% endif -%}{{ proj.team | escape }}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign _facts = _facts | strip -%}
+<li>
+  <article class="proj" id="{{ proj.slug }}" aria-labelledby="{{ proj.slug }}-title">
+    <div class="proj__meta">
+      <p class="proj__period">{{ proj.period | escape }}</p>
+      <p class="proj__context">{{ _ctx }}</p>
+    </div>
+    <div class="proj__body">
+      <h3 class="proj__title" id="{{ proj.slug }}-title">{{ proj.title | escape }}</h3>
+      {%- if _facts != "" %}
+      <p class="proj__facts">{{ _facts }}</p>
+      {%- endif %}
+      <p class="proj__oneline">{{ proj.one_line | escape }}</p>
+      {%- if proj.image and proj.image != "" %}
+      <figure class="proj__figure">
+        <img src="{{ proj.image | relative_url }}"{% if proj.image_width %} width="{{ proj.image_width }}" height="{{ proj.image_height }}"{% endif %} alt="{{ proj.image_alt | escape }}" loading="lazy" decoding="async">
+      </figure>
+      {%- endif %}
+      <p class="proj__desc">{{ proj.description | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: "₀", "<sub>0</sub>" | replace: "₂", "<sub>2</sub>" }}</p>
+      {%- if proj.highlights.size > 0 %}
+      <ul class="proj__highlights">
+        {%- for h in proj.highlights %}
+        <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if proj.awards.size > 0 %}
+      <ul class="proj__awards" aria-label="Awards">
+        {%- for a in proj.awards %}
+        <li>{% include icon.html name="award" %}<span>{{ a | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if proj.tags.size > 0 %}
+      <ul class="tag-list proj__tags" aria-label="Topics">
+        {%- for t in proj.tags %}
+        <li class="tag">{{ t | escape }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if proj.links.size > 0 %}
+      <ul class="btn-row proj__links">
+        {%- for l in proj.links %}
+        <li><a class="btn btn--sm" href="{{ l.url }}">{% if l.label == "Code" %}{% include icon.html name="github" %}{% endif %}{{ l.label | escape }}<span class="visually-hidden"> for {{ proj.title | escape }}</span><span class="ext" aria-hidden="true">&#8599;</span></a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if proj.note and proj.note != "" %}
+      <p class="proj__note">{% include icon.html name="lock" px=14 %}<span>{{ proj.note | escape }}</span></p>
+      {%- endif %}
+      {%- assign _np = proj.related_patents.size | default: 0 -%}
+      {%- assign _nr = proj.related_publications.size | default: 0 -%}
+      {%- if _np > 0 or _nr > 0 %}
+      <dl class="proj__related">
+        {%- if _np > 0 %}
+        <div>
+          <dt>{% if _np == 1 %}Patent{% else %}Patents{% endif %}</dt>
+          <dd>
+            {%- for n in proj.related_patents -%}
+            <a href="{{ '/publications/' | relative_url }}#patent-{{ n }}">{{ n }}</a>{% unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          </dd>
+        </div>
+        {%- endif %}
+        {%- if _nr > 0 %}
+          {%- assign _pres = "" | split: "" -%}
+          {%- assign _papers = "" | split: "" -%}
+          {%- for rid in proj.related_publications -%}
+            {%- assign _x = site.data.publications.presentations | where: "id", rid | first -%}
+            {%- if _x -%}{%- assign _pres = _pres | push: _x -%}{%- else -%}
+              {%- assign _y = site.data.publications.earlier_papers | where: "id", rid | first -%}
+              {%- if _y -%}{%- assign _papers = _papers | push: _y -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor %}
+          {%- if _pres.size > 0 %}
+        <div>
+          <dt>Presented at</dt>
+          <dd>
+            {%- for x in _pres -%}
+              {%- if x.event contains "(" -%}{%- assign _ev = x.event | split: "(" | last | remove: ")" -%}{%- else -%}{%- assign _ev = x.event -%}{%- endif -%}
+            <a href="{{ '/publications/' | relative_url }}#{{ x.id }}">{{ _ev | escape }}</a>{% unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          </dd>
+        </div>
+          {%- endif %}
+          {%- if _papers.size > 0 %}
+        <div>
+          <dt>Paper</dt>
+          <dd>
+            {%- for y in _papers -%}
+            <a href="{{ '/publications/' | relative_url }}#{{ y.id }}">{{ y.venue_short | default: y.venue | escape }}, {{ y.year }}</a>{% unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          </dd>
+        </div>
+          {%- endif %}
+        {%- endif %}
+      </dl>
+      {%- endif %}
+    </div>
+  </article>
+</li>

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Home "Photos" section. Ownership: gallery.
+  Shows the newest photos from _data/photos.yml (6 when there are at least 6, otherwise 3),
+  each linking to /photos/. Renders nothing when there are fewer than 3 photos.
+  Contract (DESIGN.md): one <section class="section" aria-labelledby="photos-title"> or nothing; the
+  "All photos" arrow link sits in a .section-foot row after the grid.
+{%- endcomment -%}
+{%- assign _strip_all = site.data.photos.photos -%}
+{%- if _strip_all and _strip_all.size >= 3 -%}
+{%- assign _strip = _strip_all | sort: "date" | reverse -%}
+{%- if _strip.size >= 6 %}{% assign _strip_n = 6 %}{% else %}{% assign _strip_n = 3 %}{% endif %}
+<section class="section photo-strip" aria-labelledby="photos-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="photos-title">Photos</h2>
+  </div>
+  <ul class="photo-strip__grid photo-strip__grid--{{ _strip_n }}" role="list">
+    {%- for ph in _strip limit: _strip_n %}
+    {%- assign _strip_alt = ph.alt | default: ph.caption | default: "Photo" %}
+    <li class="photo-strip__item">
+      <a class="photo-strip__link" href="{{ '/photos/' | relative_url }}"{% if ph.position and ph.position != "" %} style="--gallery-pos: {{ ph.position | escape }}"{% endif %}>
+        <img class="photo-strip__img" src="{{ ph.thumb | default: ph.file | relative_url }}" width="{{ ph.width }}" height="{{ ph.height }}" alt="{{ _strip_alt | escape }}" loading="lazy" decoding="async">
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <div class="section-foot">
+    <a class="arrow-link" href="{{ '/photos/' | relative_url }}">All photos <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{%- endif -%}

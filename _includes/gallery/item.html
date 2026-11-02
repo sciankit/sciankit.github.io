@@ -1,0 +1,38 @@
+{%- comment -%}
+  One photo in an album grid. Ownership: gallery.
+  Params: photo (an entry of site.data.photos.photos), eager (true for the first few on the page).
+  The grid shows the photo's short `title` (or the caption, cut to 3 lines, when there is none);
+  the full caption goes to the full-screen viewer through data-caption.
+  Without JS the thumbnail links to the full JPEG; gallery.js turns the link into a button that
+  opens the lightbox and reads the data-* attributes below.
+{%- endcomment -%}
+{%- assign _p = include.photo -%}
+{%- assign _cap = _p.caption | default: "" | strip -%}
+{%- assign _label = _p.title | default: _cap | strip -%}
+{%- assign _alt = _p.alt | default: _cap | default: "Photo" -%}
+{%- capture _meta -%}
+  {%- if _p.location and _p.location != "" -%}{{ _p.location | escape }}{%- endif -%}
+  {%- if _p.date and _p.date != "" -%}{%- if _p.location and _p.location != "" %} &middot; {% endif -%}<time datetime="{{ _p.date | date: '%Y-%m-%d' }}">{{ _p.date | date: "%-d %b %Y" }}</time>{%- endif -%}
+{%- endcapture -%}
+{%- assign _meta_text = _meta | strip_html | replace: "&middot;", "·" | strip -%}
+<li class="gallery-item">
+  <figure class="gallery-item__figure">
+    <a class="gallery-item__link" href="{{ _p.file | relative_url }}"
+       data-webp="{% if _p.webp and _p.webp != '' %}{{ _p.webp | relative_url }}{% endif %}"
+       data-width="{{ _p.width }}" data-height="{{ _p.height }}"
+       data-caption="{{ _cap | escape }}" data-meta="{{ _meta_text | escape }}"
+       {%- if _p.position and _p.position != "" %} style="--gallery-pos: {{ _p.position | escape }}"{% endif %}>
+      <img class="gallery-item__img" src="{{ _p.thumb | default: _p.file | relative_url }}" width="{{ _p.width }}" height="{{ _p.height }}" alt="{{ _alt | escape }}" {% unless include.eager %}loading="lazy" {% endunless %}decoding="async">
+    </a>
+    {%- if _label != "" or _meta_text != "" %}
+    <figcaption class="gallery-item__caption">
+      {%- if _label != "" %}
+      <span class="gallery-item__text{% if _p.title and _p.title != "" %} gallery-item__text--title{% endif %}">{{ _label | escape }}</span>
+      {%- endif %}
+      {%- if _meta_text != "" %}
+      <span class="gallery-item__meta">{{ _meta | strip }}</span>
+      {%- endif %}
+    </figcaption>
+    {%- endif %}
+  </figure>
+</li>

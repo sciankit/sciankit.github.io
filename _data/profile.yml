@@ -1,0 +1,38 @@
+# Site owner profile. Field reference: _data/README.md
+# Asset paths have no baseurl: pass them through the relative_url filter.
+
+name: "Ankit Bansal"
+role: "PhD student, Computational Science and Engineering"
+affiliation: "Georgia Institute of Technology"
+affiliation_short: "Georgia Tech"
+location: "Atlanta, GA"
+email: "ankitbansal@gatech.edu"
+
+links:
+  github: "https://github.com/sciankit"
+  github_label: "github.com/sciankit"
+  linkedin: "https://www.linkedin.com/in/ankit-cms/"
+  linkedin_label: "linkedin.com/in/ankit-cms"
+
+# One sentence for the home-page hero.
+tagline: "I build ML models and LLM agents for physics simulation, from electrochemical interfaces to load-bearing parts."
+
+research_interests:
+  - "Machine-learned interatomic potentials and fine-tuned foundation models"
+  - "Constant-potential DFT for electrochemical interfaces"
+  - "Physics-informed ML surrogates for simulation (DFT/MD, FEM/CFD)"
+  - "LLM agents for scientific and engineering workflows, from papers to atomic structures and from CAD to simulation"
+  - "Computational electrocatalysis: CO₂ reduction, nitrate reduction, oxygen evolution"
+
+# PhD advisors, shown on the Research page ("advised by ..."). The CV page reads its own
+# list from _data/education.yml; change both together.
+advisors:
+  - name: "Dr. Guoxiang (Emma) Hu"
+  - name: "Dr. Victor Fung"
+
+
+cv:
+  pdf: "/assets/cv/Ankit_Bansal_CV.pdf"
+  updated: "2026-10"
+  updated_label: "Oct 2026"
+  pages: 4

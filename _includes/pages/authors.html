@@ -1,0 +1,10 @@
+{%- comment -%}
+  Author list with the site owner marked (.self: bold, underlined).
+  Usage: {% include pages/authors.html authors=pub.authors %}
+  Ownership: pages.
+{%- endcomment -%}
+{%- assign _self = site.data.publications.self -%}
+{%- for a in include.authors -%}
+{%- if a == _self -%}<span class="self">{{ a | escape }}</span>{%- else -%}{{ a | escape }}{%- endif -%}
+{%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}

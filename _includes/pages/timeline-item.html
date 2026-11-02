@@ -1,0 +1,20 @@
+{%- comment -%}
+  One position from _data/experience.yml as a timeline row.
+  Usage: {% include pages/timeline-item.html item=x %}
+  Ownership: pages.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<li class="timeline__item">
+  <p class="timeline__date">{{ item.period | escape }}</p>
+  <div class="timeline__body">
+    <h3 class="entry__title">{{ item.title | escape }}</h3>
+    <p class="cv-org">{{ item.org | escape }}{% if item.location and item.location != "" %} <span class="cv-org__place">&middot; {{ item.location | escape }}</span>{% endif %}</p>
+    {%- if item.bullets.size > 0 %}
+    <ul class="entry__bullets cv-bullets">
+      {%- for b in item.bullets %}
+      <li>{{ b | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: "₂", "<sub>2</sub>" }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

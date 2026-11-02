@@ -1,0 +1,27 @@
+{%- comment -%}
+  Granted patents from _data/patents.yml, in data order (oldest application first). The patent number
+  sits in the meta column (from 640px), like dates elsewhere.
+  Usage: {% include pages/patent-list.html id_prefix="patent-" projects=true %}
+    id_prefix  optional; sets id="<prefix><patent_number>" on each item
+    projects   true to link the related project on /projects/
+  No patent links: none are in the sources.
+  Ownership: pages.
+{%- endcomment -%}
+<ol class="pages-patents">
+  {%- for pt in site.data.patents %}
+  <li class="pages-patent"{% if include.id_prefix %} id="{{ include.id_prefix }}{{ pt.patent_number }}"{% endif %}>
+    <p class="pages-patent__number">Patent {{ pt.patent_number }}</p>
+    <div class="pages-patent__body">
+      <h3 class="pages-patent__title">{{ pt.title | escape }}</h3>
+      <p class="pages-patent__ids"><span class="nowrap">App. {{ pt.application }} ({{ pt.filed_year }})</span>{% if pt.pct != "" %} &middot; <span class="nowrap">PCT {{ pt.pct }}</span>{% endif %}{% if pt.granted_date != "" %} &middot; <span class="nowrap">Granted <time datetime="{{ pt.granted_date }}">{{ pt.granted_date | date: "%-d %b %Y" }}</time></span>{% endif %}</p>
+      <p class="pages-patent__summary">{{ pt.summary | escape }}</p>
+      <p class="pages-patent__context">{{ pt.context | escape }}
+        {%- if include.projects and pt.project and pt.project != "" %}
+          {%- assign _p = site.data.projects | where: "slug", pt.project | first -%}
+          {%- if _p %} &middot; <a href="{{ '/projects/' | relative_url }}#{{ _p.slug }}">{{ _p.title | escape }}</a>{% endif -%}
+        {%- endif -%}
+      </p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

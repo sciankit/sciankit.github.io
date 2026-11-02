@@ -1,0 +1,67 @@
+# Positions in three groups, newest first within each. Field reference: _data/README.md
+# start/end are "YYYY-MM" (end may be "present"); period is the display string.
+
+research:
+  - title: "Graduate Researcher"
+    org: "Georgia Institute of Technology"
+    location: "Atlanta, GA"
+    start: "2024-08"
+    end: "present"
+    period: "Aug 2024 – present"
+    bullets:
+      - "Building GC-QEq, a grand-canonical ML interatomic potential for electrode–electrolyte interfaces: a charge-equilibration and Ewald layer on a fine-tuned MatterSim graph network (first-author manuscript in preparation)."
+      - "Benchmarked constant-potential DFT methods on MoS₂ and showed where the constant-potential approximation breaks down (first-author manuscript in preparation)."
+      - "Ran DFT mechanism studies for CO₂ reduction, nitrate reduction and oxygen evolution; co-author on manuscripts at *ACS Catalysis* (revision submitted) and *JACS* (under review)."
+
+  - title: "Graduate Researcher (M.S. thesis)"
+    org: "IIT Madras and Harish-Chandra Research Institute"
+    location: "Chennai, India"
+    start: "2021-08"
+    end: "2024-07"
+    period: "Aug 2021 – Jul 2024"
+    bullets:
+      - "Ran a high-throughput DFT study of Bi-based 2D Janus materials, with Bash and Python workflows for pre- and post-processing; analyzed band structure, Rashba splitting and hydrogen-evolution activity."
+      - "Computed Hubbard U parameters by linear response and quantified how DFT+U changes the predicted HER and NRR activity of single-atom-functionalized MoS₂."
+      - "Ran microstructure-based FEA of ceramic biaxial-test specimens, used topology and parametric optimization to reduce stress concentration, and developed an ultrasonic-milling fabrication method (granted patent 509345)."
+
+industry:
+  - title: "Partner"
+    org: "Innovante Engineering Solutions LLC"
+    location: "Delhi, India"
+    start: "2020-06"
+    end: "2021-08"
+    period: "Jun 2020 – Aug 2021"
+    bullets:
+      - "Designed and built an automated system that processes crop stubble and fungal culture for a mycelium-based Styrofoam alternative, reaching 60 cubic feet per hour and replacing an 8-hour manual process."
+
+  - title: "Product Engineer Associate"
+    org: "Chakr Innovation Pvt. Ltd."
+    location: "Pune, India"
+    start: "2019-06"
+    end: "2020-04"
+    period: "Jun 2019 – Apr 2020"
+    bullets:
+      - "Designed and developed a catalytic-converter and wet-scrubber emission-control system for diesel generators, certified by a government agency at 80% particulate-matter removal."
+      - "Inventor on granted Indian patent 415696, an integrated safety unit for hot flue gases."
+
+leadership:
+  - title: "Chief Engineer and Finance Lead (2022–24); Infrastructure Team (2021–22)"
+    org: "Avishkar Hyperloop, IIT Madras"
+    location: "Chennai, India"
+    start: "2021-09"
+    end: "2024-07"
+    period: "Sep 2021 – Jul 2024"
+    bullets:
+      - "Led the infrastructure suite (tube, track, civil works) from design to a 1/4-scale validated prototype, using an FEM buckling method validated within 3% of destructive tests."
+      - "Later led R&D across life-support, station and gating systems, and managed team finances."
+      - "Took five designs from concept to granted patent; the team placed top 5 at European Hyperloop Week 2022 (TU Delft) and 2023 (Edinburgh)."
+
+  - title: "Head of Design (2018–19); Design Engineer (2016–18)"
+    org: "Team Jatayu, Baja SAE, MAIT Delhi"
+    location: "Delhi, India"
+    start: "2016-01"
+    end: "2019-05"
+    period: "Jan 2016 – May 2019"
+    bullets:
+      - "Designed the vehicle roll cage from ergonomic data (RULA analysis) and led CAD- and FEA-based component optimization."
+      - "Developed a glass-filled-nylon brake master cylinder with 40% weight reduction."

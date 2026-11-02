@@ -1,0 +1,55 @@
+---
+layout: page
+title: "Projects"
+description: "Projects by Ankit Bansal: LLM agents for science and engineering, hackathon builds, and earlier hardware design and simulation work."
+permalink: /projects/
+prose: false
+lede: "I build LLM agents and ML tools. Before the PhD I spent about five years designing and simulating hardware."
+# Ownership: pages. Every project in _data/projects.yml, grouped by category, featured first
+# within each group. Each keeps id="<slug>" (the home page links to /projects/#<slug>).
+groups:
+  - key: ai
+    anchor: ai-agents
+    title: "AI and agents"
+    intro: "LLM agents and machine-learning tools, built on my own and at hackathons."
+  - key: engineering
+    anchor: engineering
+    title: "Engineering"
+    intro: "Hardware I designed and simulated in industry, on student engineering teams and during my M.S."
+  - key: course
+    anchor: course-projects
+    title: "Course projects"
+    intro: "Team projects from my PhD coursework at Georgia Tech."
+---
+{%- assign all = site.data.projects -%}
+
+<nav class="pages-toc" aria-label="Project groups">
+  <ul>
+    {%- for g in page.groups %}
+    {%- assign n = all | where: "category", g.key | size %}
+    {%- if n > 0 %}
+    <li><a href="#{{ g.anchor }}">{{ g.title | escape }} <span class="pages-count">{{ n }}</span></a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</nav>
+
+{%- for g in page.groups %}
+{%- assign inGroup = all | where: "category", g.key %}
+{%- if inGroup.size > 0 %}
+{%- assign feat = inGroup | where: "featured", true %}
+{%- assign rest = inGroup | where_exp: "p", "p.featured != true" %}
+<section class="section proj-group" id="{{ g.anchor }}" aria-labelledby="{{ g.anchor }}-title">
+  <h2 class="section-title proj-group__title" id="{{ g.anchor }}-title">{{ g.title | escape }} <span class="pages-count">{{ inGroup.size }}</span></h2>
+  <p class="proj-group__intro">{{ g.intro | escape }}</p>
+  <ol class="proj-list">
+    {%- for p in feat %}
+    {% include pages/project.html proj=p %}
+    {%- endfor %}
+    {%- for p in rest %}
+    {% include pages/project.html proj=p %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+{%- endfor %}

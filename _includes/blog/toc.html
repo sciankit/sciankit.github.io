@@ -1,0 +1,40 @@
+{%- comment -%}
+  Table of contents built from rendered post HTML, with no plugin.
+  Lists every h2 and h3 that has an id (kramdown adds one to each heading). A heading marked
+  {: .no_toc} in the markdown is skipped. Outputs a nested <ol>, or nothing when there are no headings.
+  Usage: {% include blog/toc.html html=content %}
+  Ownership: blog.
+{%- endcomment -%}
+{%- assign _btoc_chunks = include.html | split: "<h" -%}
+{%- assign _btoc_n = 0 -%}
+{%- assign _btoc_li = false -%}
+{%- assign _btoc_sub = false -%}
+{%- capture _btoc_items -%}
+{%- for _btoc_c in _btoc_chunks offset: 1 -%}
+  {%- assign _btoc_lvl = _btoc_c | slice: 0 -%}
+  {%- unless _btoc_lvl == "2" or _btoc_lvl == "3" -%}{%- continue -%}{%- endunless -%}
+  {%- assign _btoc_tag = _btoc_c | split: ">" | first -%}
+  {%- if _btoc_tag contains "no_toc" -%}{%- continue -%}{%- endif -%}
+  {%- unless _btoc_tag contains ' id="' -%}{%- continue -%}{%- endunless -%}
+  {%- assign _btoc_id = _btoc_tag | split: ' id="' | last | split: '"' | first -%}
+  {%- assign _btoc_close = "</h" | append: _btoc_lvl | append: ">" -%}
+  {%- assign _btoc_start = _btoc_tag.size | plus: 1 -%}
+  {%- assign _btoc_text = _btoc_c | split: _btoc_close | first | slice: _btoc_start, 100000 | strip_html | strip -%}
+  {%- if _btoc_lvl == "2" -%}
+    {%- if _btoc_sub -%}</ol>{%- assign _btoc_sub = false -%}{%- endif -%}
+    {%- if _btoc_li -%}</li>{%- endif -%}
+    <li><a href="#{{ _btoc_id }}">{{ _btoc_text }}</a>
+    {%- assign _btoc_li = true -%}
+  {%- else -%}
+    {%- unless _btoc_li -%}<li>{%- assign _btoc_li = true -%}{%- endunless -%}
+    {%- unless _btoc_sub -%}<ol>{%- assign _btoc_sub = true -%}{%- endunless -%}
+    <li><a href="#{{ _btoc_id }}">{{ _btoc_text }}</a></li>
+  {%- endif -%}
+  {%- assign _btoc_n = _btoc_n | plus: 1 -%}
+{%- endfor -%}
+{%- if _btoc_sub -%}</ol>{%- endif -%}
+{%- if _btoc_li -%}</li>{%- endif -%}
+{%- endcapture -%}
+{%- if _btoc_n > 0 -%}
+<ol class="post-toc__list">{{ _btoc_items }}</ol>
+{%- endif -%}

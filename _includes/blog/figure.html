@@ -1,0 +1,18 @@
+{%- comment -%}
+  A figure with a caption, for use inside a post.
+  Usage (on its own line, with a blank line above and below):
+    {% include blog/figure.html src="/assets/posts/my-post/plot.png" alt="What the image shows"
+       width=1600 height=900 caption="Caption, *inline markdown* allowed." class="wide" %}
+  src      site path (no baseurl) or a full https:// URL
+  alt      required; describe what the reader should see ("" only for a purely decorative image)
+  width, height   the image's pixel size, so the page does not jump while it loads
+  caption  optional
+  class    optional: "wide" makes the figure 52rem wide on screens from 1024px
+  Ownership: blog.
+{%- endcomment -%}
+<figure class="post-figure{% if include.class %} {{ include.class }}{% endif %}">
+<img src="{{ include.src | relative_url }}"{% if include.width %} width="{{ include.width }}"{% endif %}{% if include.height %} height="{{ include.height }}"{% endif %} alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- if include.caption and include.caption != "" %}
+<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+{%- endif %}
+</figure>

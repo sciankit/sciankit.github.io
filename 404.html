@@ -1,0 +1,49 @@
+---
+layout: page
+title: "Page not found"
+eyebrow: "Error 404"
+description: "The page you asked for does not exist."
+permalink: /404.html
+sitemap: false
+prose: false
+lede: "That page does not exist. It may have moved, or the link may have a typo."
+# Ownership: pages. GitHub Pages serves this file for any missing path, at any depth,
+# so every link here is root-relative (relative_url).
+sections:
+  - title: "Research"
+    href: "/research/"
+    text: "ML interatomic potentials, constant-potential DFT and electrocatalysis."
+  - title: "Publications"
+    href: "/publications/"
+    text: "Manuscripts, talks, posters and granted patents."
+  - title: "Projects"
+    href: "/projects/"
+    text: "LLM agents, hackathon builds and hardware design."
+  - title: "Blog"
+    href: "/blog/"
+    text: "Posts, newest first, with an RSS feed."
+  - title: "Photos"
+    href: "/photos/"
+    text: "Photo albums."
+  - title: "CV"
+    href: "/cv/"
+    text: "Education, experience, patents and awards, with a PDF."
+---
+<div class="nf">
+  <p class="nf-home"><a class="arrow-link arrow-link--back" href="{{ '/' | relative_url }}"><span class="arrow" aria-hidden="true">&larr;</span> Back to the home page</a></p>
+  <p class="nf-help">If a link on this site brought you here, please <a href="mailto:{{ site.data.profile.email }}">email me</a> so I can fix it.</p>
+
+  <section class="section nf-sections" aria-labelledby="nf-title">
+    <h2 class="eyebrow" id="nf-title">Main sections</h2>
+    <ul class="card-grid card-grid--3">
+      {%- for s in page.sections %}
+      <li>
+        <article class="card card--link">
+          <h3 class="card__title"><a class="card__link" href="{{ s.href | relative_url }}">{{ s.title | escape }}</a></h3>
+          <p class="card__text">{{ s.text | escape }}</p>
+        </article>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

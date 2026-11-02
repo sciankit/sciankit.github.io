@@ -1,0 +1,749 @@
+/* ==========================================================================
+   blog.css: blog index, tag page, home "Recent writing" rows and the post layout.
+   Ownership: blog. Loaded on every page after pages.css.
+   Tokens and shared components come from main.css (see DESIGN.md); no raw colors here.
+
+   Contents
+     1. Post rows (blog index, tag page, home)
+     2. Blog index and tag page
+     3. Post header and cover
+     4. Contents box (toc: true)
+     5. Post body: type, headings, anchors, lists, quotes, tables, figures
+     6. Code blocks and the copy button
+     7. Math and footnotes
+     8. Post footer: contact line, previous/next, back link
+     9. Motion and print
+   ========================================================================== */
+
+/* 1. Post rows ============================================================= */
+
+/* <ol class="dated-list dated-list--blog dated-list--divided dated-list--stack blog-list">
+   <li class="blog-row">...</li></ol> (rows come from _includes/blog/post-row.html) */
+.blog-row__title {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.blog-row__title a {
+  color: var(--text);
+}
+
+.blog-row__title a:hover {
+  color: var(--accent-hover);
+}
+
+.blog-row__desc {
+  margin-top: var(--s1);
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+
+.blog-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s3);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.blog-row__time {
+  white-space: nowrap;
+}
+
+/* Tag page rows: title and reading time only. */
+.blog-row--compact .blog-row__meta {
+  margin-top: var(--s1);
+}
+
+@media (max-width: 639.98px) {
+  .blog-list .dated-list__date {
+    margin-bottom: var(--s1);
+  }
+}
+
+/* 2. Blog index and tag page =============================================== */
+
+/* Tag pills on the left, "All tags" and "RSS feed" on the right. */
+.blog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4) var(--s6);
+  margin-bottom: var(--s7);
+}
+
+.blog-bar__tags {
+  flex: 1 1 20rem;
+}
+
+.blog-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-ui);
+}
+
+.blog-bar__links .icon-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.blog-bar__links .icon-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.blog-bar .tag {
+  font-size: var(--fs-meta);
+  padding: 0.25rem 0.75rem;
+}
+
+/* Year groups on the index: an eyebrow h2, then the divided rows. */
+.blog-year + .blog-year {
+  margin-top: var(--s7);
+}
+
+.blog-year__title {
+  margin-bottom: var(--s3);
+}
+
+/* Tag page: one section per tag. (Anchor offsets come from html's scroll-padding-top in main.css.) */
+.tag-group + .tag-group {
+  margin-top: var(--s7);
+}
+
+.tag-group__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  margin-bottom: var(--s4);
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.tag-group__count {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+/* A tag reached from a link (/blog/tags/#fea) gets an accent rule on its heading. */
+.tag-group__title:target {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.blog-back {
+  margin-top: var(--s7);
+}
+
+/* Empty state ("No posts yet."). */
+.blog-empty {
+  max-width: var(--measure);
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.blog-empty > * + * {
+  margin-top: var(--s2);
+}
+
+.blog-empty__title {
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+/* Home "Recent writing" uses the same rows; nothing extra is needed beyond spacing. */
+.blog-recent .blog-list {
+  margin-top: calc(-1 * var(--s2));
+}
+
+/* 3. Post header and cover ================================================= */
+
+.post-header {
+  margin-bottom: var(--s6);
+}
+
+/* Tags above the title, as a small label row. Not uppercased, so names keep their spelling
+   (CadQuery). Each tag stays whole. Every tag starts with its dot, and the list is pulled left by
+   one dot width inside a clipping box (.post-tags), so the dot that starts a wrapped line is
+   hidden: no line begins or ends with a dot. The 4px padding keeps focus rings inside the clip. */
+.post-tags {
+  overflow: hidden;
+  margin: -4px -4px calc(var(--s3) - 4px);
+  padding: 4px;
+}
+
+.post-eyebrow {
+  --sep: 1.125rem;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 calc(-1 * var(--sep));
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.post-eyebrow li {
+  white-space: nowrap;
+}
+
+.post-eyebrow li::before {
+  content: "\00B7";
+  display: inline-block;
+  width: var(--sep);
+  color: var(--muted);
+  text-align: center;
+}
+
+.post-eyebrow a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.post-eyebrow a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.post-title {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.post-lede {
+  margin-top: var(--s3);
+  color: var(--muted);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  margin-top: var(--s4);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.post-cover {
+  margin: 0 0 var(--s6);
+}
+
+.post-cover img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  filter: var(--img-filter);
+}
+
+/* 4. Contents box ========================================================== */
+
+.post-toc {
+  margin-bottom: var(--s6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+.post-toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.post-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.post-toc summary:hover {
+  color: var(--accent-hover);
+}
+
+.post-toc__icon {
+  color: var(--muted);
+  transition: transform var(--dur) var(--ease);
+}
+
+.post-toc details[open] .post-toc__icon {
+  transform: rotate(180deg);
+}
+
+.post-toc__list,
+.post-toc__list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-toc__list {
+  padding: 0 var(--s4) var(--s4);
+}
+
+.post-toc__list ol {
+  margin-top: var(--s1);
+  padding-left: var(--s4);
+}
+
+.post-toc__list li + li {
+  margin-top: var(--s1);
+}
+
+.post-toc__list a {
+  display: inline-block;
+  padding-block: 0.125rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .post-toc__list a {
+    padding-block: 0.3125rem;
+  }
+
+  .post-toc__list li + li {
+    margin-top: 0;
+  }
+}
+
+.post-toc__list ol a {
+  color: var(--muted);
+}
+
+.post-toc__list a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* 5. Post body ============================================================= */
+
+/* Serif body text at the full 42rem column (about 70 characters a line). */
+.post-body {
+  max-width: none;
+  font-family: var(--font-serif);
+  font-size: var(--fs-post);
+  line-height: 1.7;
+  font-optical-sizing: auto;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.post-body table,
+.post-body figcaption,
+.post-body .footnotes,
+.post-body summary {
+  font-family: var(--font-sans);
+}
+
+.post-body h2 {
+  margin-top: 2.5rem;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.post-body h3 {
+  margin-top: 2rem;
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+}
+
+/* Anchor offsets come from html's scroll-padding-top (main.css); adding a scroll-margin here
+   would double it. */
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  position: relative;
+}
+
+/* "#" anchor added by blog.js; shows on hover or keyboard focus. */
+/* blog.js marks it aria-hidden and takes it out of the tab order, so it never joins the
+   heading's accessible name. */
+.post-anchor {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0 0.15em;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.post-body h2:hover .post-anchor,
+.post-body h3:hover .post-anchor,
+.post-body h4:hover .post-anchor {
+  opacity: 1;
+}
+
+.post-anchor:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+@media (hover: none) {
+  .post-anchor {
+    display: none;
+  }
+}
+
+.post-body strong {
+  font-weight: 600;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.5em;
+}
+
+.post-body li > p + p {
+  margin-top: 0.5em;
+}
+
+.post-body blockquote {
+  font-style: italic;
+}
+
+.post-body blockquote em {
+  font-style: normal;
+}
+
+.post-body hr {
+  width: 6rem;
+  margin-inline: auto;
+}
+
+/* Tables: sans, tabular figures, scroll sideways on small screens (display:block from main.css). */
+.post-body table {
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-body thead th {
+  vertical-align: bottom;
+}
+
+.post-body th,
+.post-body td {
+  padding: var(--s2) var(--s3);
+}
+
+.post-body th:first-child,
+.post-body td:first-child {
+  padding-left: 0;
+}
+
+.post-body th:last-child,
+.post-body td:last-child {
+  padding-right: 0;
+}
+
+/* Figures: <figure> with <img> and <figcaption>; .wide widens to 52rem from 1024px. */
+.post-body figure {
+  margin-block: 2rem;
+}
+
+.post-body figure img {
+  margin-inline: auto;
+  border-radius: var(--r-sm);
+  filter: var(--img-filter);
+}
+
+.post-body figure.wide {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .post-body figure.wide {
+    margin-inline: calc((var(--w-prose) - 52rem) / 2);
+  }
+}
+
+.post-body img {
+  filter: var(--img-filter);
+}
+
+/* 6. Code ================================================================== */
+
+/* Inline code sits a touch smaller next to the serif text. */
+.post-body :not(pre) > code {
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.post-body pre {
+  font-size: var(--fs-code);
+  line-height: 1.6;
+}
+
+/* From 1024px code blocks widen to 52rem, like figure.wide, so typical lines fit without scrolling.
+   Narrower screens scroll sideways, with an edge shadow as the cue (main.css). */
+@media (min-width: 1024px) {
+  /* div only: kramdown also puts .highlighter-rouge on inline <code>. */
+  .post-body div.highlighter-rouge {
+    margin-inline: calc((var(--w-prose) - 52rem) / 2);
+  }
+}
+
+/* Copy button (added by blog.js to each code block). Visible on hover or focus; always on touch screens. */
+.post-body .highlighter-rouge,
+.post-body figure.highlight {
+  position: relative;
+}
+
+.code-copy {
+  position: absolute;
+  top: var(--s2);
+  right: var(--s2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.highlighter-rouge:hover > .code-copy,
+figure.highlight:hover > .code-copy,
+.code-copy:focus-visible,
+.code-copy[data-state] {
+  opacity: 1;
+}
+
+.code-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.code-copy[data-state="done"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (hover: none) {
+  .code-copy {
+    opacity: 1;
+  }
+}
+
+/* 7. Math and footnotes ===================================================== */
+
+.post-body .katex {
+  font-size: 1.12em;
+}
+
+.post-body .katex-display {
+  margin-block: 1.5rem;
+}
+
+/* Footnote markers in the text */
+.post-body sup {
+  line-height: 0;
+}
+
+.post-body a.footnote {
+  padding-inline: 0.15em;
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.post-body a.footnote:hover {
+  text-decoration: underline;
+}
+
+/* Footnote list at the end (kramdown: div.footnotes > ol > li) */
+.post-body .footnotes {
+  margin-top: var(--s7);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+
+.post-body .footnotes ol {
+  padding-left: 1.25em;
+}
+
+.post-body .footnotes li + li {
+  margin-top: var(--s2);
+}
+
+.post-body .footnotes p {
+  margin: 0;
+}
+
+/* kramdown's back link is U+21A9, which some phones draw as an emoji: draw a text arrow instead. */
+.post-body a.reversefootnote {
+  display: inline-block;
+  margin-left: 0.25em;
+  padding-inline: 0.2em;
+  font-size: 0;
+  text-decoration: none;
+}
+
+.post-body a.reversefootnote::after {
+  content: "\21A9\FE0E";
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+}
+
+/* 8. Post footer =========================================================== */
+
+.post-footer {
+  margin-top: var(--s8);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--border);
+}
+
+.post-contact {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+
+.post-nav {
+  margin-top: var(--s5);
+}
+
+.post-nav__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .post-nav__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post-nav__item--next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.post-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  height: 100%;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.post-nav__link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+  color: var(--text);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.post-nav__label {
+  color: var(--muted);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-nav__title {
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.post-nav__link:hover .post-nav__title {
+  color: var(--accent-hover);
+}
+
+.post-back {
+  margin-top: var(--s5);
+}
+
+/* 9. Motion and print ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .post-nav__link:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .post-toc,
+  .post-nav,
+  .post-back,
+  .post-contact,
+  .post-anchor,
+  .code-copy,
+  .blog-bar {
+    display: none !important;
+  }
+
+  .post-body {
+    font-size: 11pt;
+  }
+
+  .post-body pre {
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+}

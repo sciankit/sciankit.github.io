@@ -1,0 +1,22 @@
+{%- comment -%}
+  Home "Recent writing" section: the newest posts (site.blog.home_count, default 3) as blog index rows.
+  Outputs nothing when there are no posts. Ownership: blog.
+  Contract (DESIGN.md): one <section class="section" aria-labelledby="writing-title"> with an eyebrow h2,
+  the list, then the "All posts" arrow link in a .section-foot row (like every other home section).
+{%- endcomment -%}
+{%- assign _blp_n = site.blog.home_count | default: 3 -%}
+{%- if site.posts.size > 0 %}
+<section class="section blog-recent" aria-labelledby="writing-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="writing-title">Recent writing</h2>
+  </div>
+  <ol class="dated-list dated-list--blog dated-list--divided dated-list--stack blog-list">
+    {%- for _blp_p in site.posts limit: _blp_n %}
+    {% include blog/post-row.html post=_blp_p %}
+    {%- endfor %}
+  </ol>
+  <div class="section-foot">
+    <a class="arrow-link" href="{{ '/blog/' | relative_url }}">All posts <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{%- endif -%}

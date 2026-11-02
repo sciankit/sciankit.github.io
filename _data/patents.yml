@@ -1,0 +1,86 @@
+# All 7 granted Indian patents, oldest application first. Field reference: _data/README.md
+# Grant dates are known only for the three marked in the CV source; the rest are empty.
+
+- title: "Integrated Safety Unit"
+  application: "202011002272"
+  patent_number: "415696"
+  status: "Granted"
+  filed_year: 2020
+  filed_date: "2020-01-18"
+  granted_date: ""
+  pct: ""
+  context: "Chakr Innovation"
+  project: diesel-emission-control
+  summary: "A unit that regulates the flow of hot flue gases, with a safety system that handles excess pressure."
+
+- title: "Evacuated Tube Infrastructure for Rapid Transportation"
+  application: "202141042501"
+  patent_number: "449733"
+  status: "Granted"
+  filed_year: 2021
+  filed_date: "2021-09-20"
+  granted_date: ""
+  pct: "WO/2023/042223"
+  context: "Avishkar Hyperloop, IIT Madras"
+  project: hyperloop-vacuum-tube
+  summary: "Carries the non-atmospheric loads from track and pod straight to the foundation, so the tube itself takes far less uneven dead load and needs less material."
+
+- title: "Magnetic Track System for Levitating Vehicles"
+  application: "202241038348"
+  patent_number: "425247"
+  status: "Granted"
+  filed_year: 2022
+  filed_date: "2022-07-04"
+  granted_date: ""
+  pct: "WO2024009317A1"
+  context: "Avishkar Hyperloop, IIT Madras"
+  project: hyperloop-vacuum-tube
+  summary: "A low-cost track layout that serves both propulsion and levitation and keeps the pod stable."
+
+- title: "Hyperloop Transport System"
+  application: "202241071896"
+  patent_number: "587506"
+  status: "Granted"
+  filed_year: 2022
+  filed_date: "2022-12-13"
+  granted_date: "2026-04-23"
+  pct: "WO2024127425A1"
+  context: "Avishkar Hyperloop, IIT Madras"
+  project: hyperloop-piston-effect
+  summary: "Reduces the piston effect in a closed tube by using the tube meant for the opposite direction of travel, without adding load on the vacuum tube."
+
+- title: "Ultrasonic Milling Machine"
+  application: "202341010798"
+  patent_number: "509345"
+  status: "Granted"
+  filed_year: 2023
+  filed_date: "2023-02-17"
+  granted_date: ""
+  pct: ""
+  context: "IIT Madras (M.S. research)"
+  project: ceramic-biaxial-specimens
+  summary: "Ultrasonic milling with a custom tool that prepares ceramic biaxial-test specimens in a single step."
+
+- title: "Cooling Apparatus for Vacuum Tube Transport System"
+  application: "202341051304"
+  patent_number: "578216"
+  status: "Granted"
+  filed_year: 2023
+  filed_date: "2023-07-31"
+  granted_date: "2026-01-14"
+  pct: ""
+  context: "Avishkar Hyperloop, IIT Madras"
+  project: hyperloop-cooling
+  summary: "Cools a closed vacuum environment with an evaporative system that releases heat as latent heat, coupled with an immersion flow unit."
+
+- title: "Evaporative-assisted Phase-change Microchannel Cooling System"
+  application: "202441002966"
+  patent_number: "566261"
+  status: "Granted"
+  filed_year: 2024
+  filed_date: "2024-01-15"
+  granted_date: "2025-05-15"
+  pct: ""
+  context: "Avishkar Hyperloop, IIT Madras"
+  project: hyperloop-cooling
+  summary: "Evaporative-assisted microchannel cooling for the hyperloop, built as a unit for air-quality control."

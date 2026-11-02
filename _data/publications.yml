@@ -1,0 +1,213 @@
+# Manuscripts, papers, presentations and schools. Field reference: _data/README.md
+# Author lists are plain strings. Bold the one that equals `self`.
+# Unpublished manuscripts: no PDFs, figures or numeric results anywhere on the site.
+
+self: "A. Bansal"
+
+manuscripts:
+  - id: ms-acs-catal-co2
+    authors: ["J. Raj", "A. Bansal", "Y. Li", "H. Liu", "R. Li", "F. Y. Mohammad", "A. Raut", "V. Shanov", "Y. Sun", "G. Hu", "J. Wu"]
+    first_author: false
+    title: "Metal Cation-Free, Acidic CO₂ Electroreduction Enabled by Non-Zero-Valent Metal Centres"
+    venue: "ACS Catalysis"
+    venue_short: "ACS Catal."
+    status: "Revision submitted"
+    year: 2026
+    note: ""
+    research: electrocatalysis-mechanisms
+
+  - id: ms-jacs-nitrate
+    authors: ["M. Rauf", "A. Bansal", "S. Wu", "S. Babu", "K. Barman", "X. Ma", "G. Hu", "M. Mirkin"]
+    first_author: false
+    title: "Voltage-Driven Molecular (Photo)Electrocatalysis of Nitrate Reduction by Metalloporphyrins"
+    venue: "Journal of the American Chemical Society"
+    venue_short: "JACS"
+    status: "Under review"
+    year: 2026
+    note: "Submitted Jul 2026"
+    research: electrocatalysis-mechanisms
+
+  - id: ms-gcqeq
+    authors: ["A. Bansal", "S. Cha", "V. Fung", "G. Hu"]
+    first_author: true
+    title: "Grand-Canonical Machine-Learned Interatomic Potential for Electrode-Electrolyte Interface"
+    venue: ""
+    venue_short: ""
+    status: "In preparation"
+    year:
+    note: ""
+    research: gc-qeq
+
+  - id: ms-constant-potential-mos2
+    authors: ["A. Bansal", "B. Bashir", "V. Fung", "G. Hu"]
+    first_author: true
+    title: "Where constant-potential approximation break down: Insights from MoS₂"
+    venue: ""
+    venue_short: ""
+    status: "In preparation"
+    year:
+    note: ""
+    research: constant-potential-dft
+
+  - id: ms-oer-hepo
+    authors: ["A. Bansal", "B. Bashir", "G. Hu"]
+    first_author: true
+    title: "Unveiling the Reaction Mechanisms of Oxygen Evolution on High-Entropy Perovskite Oxides"
+    venue: ""
+    venue_short: ""
+    status: "In preparation"
+    year:
+    note: ""
+    research: electrocatalysis-mechanisms
+
+# Peer-reviewed paper from the B.Tech. No link (by request).
+earlier_papers:
+  - id: paper-ijmer-2020
+    authors: ["A. Bansal", "S. Beniwal", "R. Chopra", "R. C. Saini"]
+    first_author: true
+    title: "Design, Analysis, Manufacturing and Testing of Plastic Compound Brake Master Cylinder"
+    venue: "International Journal of Multidisciplinary Educational Research (IJMER)"
+    venue_short: "IJMER"
+    status: "Published"
+    year: 2020
+    note: "B.Tech. project"
+    project: baja-roll-cage-master-cylinder
+
+# Newest first. award is empty unless the presentation won something.
+presentations:
+  - id: pres-cope-2026
+    type: "Poster"
+    title: "Constant-Potential Machine Learning Force Field for Electrochemical Interfaces"
+    event: "COPE Spring Workshop & Annual Pritchett Lecture"
+    location: "Georgia Tech, Atlanta, GA"
+    date: "2026-05"
+    date_label: "May 2026"
+    award: "Best Poster Award"
+    research: gc-qeq
+
+  - id: pres-acs-2026
+    type: "Talk and poster"
+    title: "Constant-Potential Machine Learning Force Field for Electrochemical Interfaces"
+    event: "ACS Spring 2026"
+    location: "Atlanta, GA"
+    date: "2026-03"
+    date_label: "Mar 2026"
+    award: ""
+    research: gc-qeq
+
+  - id: pres-secs-2026
+    type: "Poster"
+    title: "Grand-Canonical Charge Equilibration (GC-QEq)"
+    event: "25th Annual Southeastern Catalysis Society Symposium"
+    location: "Blacksburg, VA"
+    date: "2026-03"
+    date_label: "Mar 2026"
+    award: "Best Poster Award"
+    research: gc-qeq
+
+  - id: pres-nam29-2025
+    type: "Poster"
+    title: "Benchmarking Constant-Potential DFT Methods for Catalysis"
+    event: "North American Catalysis Society Meeting (NAM29)"
+    location: "Atlanta, GA"
+    date: "2025-06"
+    date_label: "Jun 2025"
+    award: ""
+    research: constant-potential-dft
+
+  - id: pres-mrs-2025
+    type: "Poster"
+    title: "Benchmarking Constant-Potential DFT Methods on MoS₂"
+    event: "12th Annual Materials Research Society Poster Competition"
+    location: ""
+    date: "2025-04"
+    date_label: "Apr 2025"
+    award: "1st place, First-Year Graduate category"
+    research: constant-potential-dft
+
+  - id: pres-icfm-2024
+    type: "Poster"
+    title: "Rashba Splitting and HER in Bi-Based 2D Janus Materials"
+    event: "International Conference on Functional Materials"
+    location: "IIT Kharagpur"
+    date: "2024-01"
+    date_label: "Jan 2024"
+    award: ""
+    research: 2d-materials-dft
+
+  - id: pres-ehw-2023
+    type: "Team presentation"
+    title: "Avishkar Hyperloop team presentation"
+    event: "European Hyperloop Week 2023"
+    location: "University of Edinburgh, UK"
+    date: "2023-07"
+    date_label: "Jul 2023"
+    award: "Team placed top 5"
+    project: hyperloop-vacuum-tube
+
+  - id: pres-care-2023
+    type: "Poster"
+    title: "Effect of DFT+U on Catalytic Properties"
+    event: "Conference on Advances in Renewable Energy (CARE-2023)"
+    location: "HRI, Prayagraj"
+    date: "2023-01"
+    date_label: "Jan 2023"
+    award: ""
+    research: 2d-materials-dft
+
+  - id: pres-eester-2022
+    type: "Poster"
+    title: "Single-Atom-Functionalized Materials for Nitrogen Reduction"
+    event: "International Conference on Evolution of Electronic Structure Theory and Experimental Realization (EESTER-2022)"
+    location: "SRM IST / IIT Madras, Chennai"
+    date: "2022-12"
+    date_label: "Dec 2022"
+    award: ""
+    research: 2d-materials-dft
+
+  - id: pres-iim-2022
+    type: "Talk"
+    title: "Biaxial Testing of Ceramics with Stress-Optimized Specimen Geometry"
+    event: "IIM Annual Technical Meeting"
+    location: "Hyderabad"
+    date: "2022-11"
+    date_label: "Nov 2022"
+    award: ""
+    project: ceramic-biaxial-specimens
+
+  - id: pres-ncmdao-2022
+    type: "Talk"
+    title: "Buckling-Pressure Method for External Pressure Vessels"
+    event: "National Conference on Multidisciplinary Design, Analysis and Optimization (NCMDAO)"
+    location: "IIT Bombay"
+    date: "2022-10"
+    date_label: "Oct 2022"
+    award: ""
+    project: hyperloop-vacuum-tube
+
+  - id: pres-chc-2022
+    type: "Team presentation"
+    title: "Avishkar Hyperloop team presentation"
+    event: "Canadian Hyperloop Conference"
+    location: "Virtual"
+    date: "2022-10"
+    date_label: "Oct 2022"
+    award: ""
+    project: hyperloop-vacuum-tube
+
+  - id: pres-ehw-2022
+    type: "Team presentation"
+    title: "Avishkar Hyperloop team presentation"
+    event: "European Hyperloop Week 2022"
+    location: "TU Delft, Netherlands"
+    date: "2022-07"
+    date_label: "Jul 2022"
+    award: "Team placed top 5"
+    project: hyperloop-vacuum-tube
+
+schools:
+  - id: school-cecam-2023
+    title: "CECAM workshop on crystal structure prediction"
+    location: "University of Liverpool, UK"
+    date: "2023-07"
+    date_label: "Jul 2023"

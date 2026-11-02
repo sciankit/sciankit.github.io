@@ -1,0 +1,488 @@
+/* gallery.css: photo albums, grid, lightbox and the home photo strip.
+   Ownership: gallery. Loaded on every page after blog.css.
+   Tokens and shared components live in main.css (see DESIGN.md). The lightbox is the one place
+   with fixed colours: var(--overlay) behind white text and controls in both themes.
+
+   Contents
+     1. Album filter chips
+     2. Album sections
+     3. Photo grid and thumbnails
+     4. Empty state
+     5. Lightbox
+     6. Home photo strip
+     7. Reduced motion, print */
+
+.gallery [hidden] {
+  display: none !important;
+}
+
+/* 1. Album filter chips ==================================================== */
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s7);
+}
+
+.gallery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.5rem;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.gallery-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gallery-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.gallery-chip__count {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-chip:hover .gallery-chip__count {
+  color: inherit;
+}
+
+.gallery-chip[aria-pressed="true"] .gallery-chip__count {
+  color: inherit;
+}
+
+/* 2. Album sections ======================================================== */
+
+/* Anchor offsets (/photos/#tools) come from html's scroll-padding-top in main.css. */
+/* Space only between albums that are showing (the filter hides the others). */
+.gallery-album:not([hidden]) ~ .gallery-album {
+  margin-top: var(--section-gap);
+}
+
+.gallery-album__head {
+  margin-bottom: var(--s5);
+}
+
+.gallery-album__title {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.gallery-album__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--s1);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.gallery-album__meta > span + span::before {
+  content: "\00b7";
+  margin-inline: 0.5em;
+}
+
+.gallery-album__desc {
+  max-width: var(--measure);
+  margin-top: var(--s2);
+  color: var(--text);
+  font-size: var(--fs-ui);
+}
+
+/* 3. Photo grid and thumbnails ============================================= */
+
+/* Two columns on phones, then as many 15rem columns as fit. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4) var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--s5) var(--s4);
+  }
+}
+
+.gallery-item {
+  min-width: 0;
+}
+
+.gallery-item__figure {
+  margin: 0;
+}
+
+/* The thumbnail frame: an <a> without JS, a <button> once gallery.js has run. */
+.gallery-item__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+/* Hairline so pale images keep an edge on the page background. */
+.gallery-item__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
+  pointer-events: none;
+}
+
+.gallery-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--gallery-pos, 50% 50%);
+  filter: var(--img-filter);
+  transition: transform var(--dur) var(--ease);
+}
+
+.gallery-item__link:hover .gallery-item__img {
+  transform: scale(1.02);
+}
+
+.gallery-item__caption {
+  display: grid;
+  gap: 0.125rem;
+  margin-top: var(--s2);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  text-align: left; /* main.css centres figcaption by default */
+}
+
+.gallery-item__text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* A short `title` shows in full, in bold; the full caption is in the viewer. */
+.gallery-item__text--title {
+  display: block;
+  font-weight: 700;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+.gallery-item__meta {
+  color: var(--muted);
+}
+
+/* 4. Empty state =========================================================== */
+
+.gallery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 9rem;
+  padding: var(--s6) var(--s5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  text-align: center;
+}
+
+.gallery-empty__icon {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* 5. Lightbox ============================================================== */
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+/* Full-screen modal <dialog>. Fixed colours: dark overlay, white text and controls. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--overlay);
+  color: #fff;
+  color-scheme: dark;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox[open] {
+  animation: lightbox-fade var(--dur) var(--ease);
+}
+
+.lightbox[open] .lightbox__figure {
+  animation: lightbox-in var(--dur) var(--ease);
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-in {
+  from { transform: scale(0.98); }
+  to { transform: scale(1); }
+}
+
+/* Top bar (counter, close), then the photo and its caption filling the rest. */
+.lightbox__frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  padding: var(--s2) var(--s3) var(--s4);
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 44px;
+}
+
+.lightbox__counter {
+  margin: 0;
+  padding-left: var(--s2);
+  color: rgb(255 255 255 / 0.82);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Photo row (shrinks to fit) above the caption row; the pair is centred vertically. */
+.lightbox__figure {
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  align-content: center;
+  justify-items: center;
+  gap: var(--s3);
+  min-height: 0;
+  margin: 0;
+  padding-top: var(--s2);
+}
+
+/* One cell the size of its row, so the photo can be capped at 100% of it (and 92vw x 82vh). */
+.lightbox__stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 100%);
+  max-height: min(82vh, 100%);
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__caption {
+  display: grid;
+  gap: 0.125rem;
+  max-width: min(46rem, 92vw);
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lightbox__caption[hidden],
+.lightbox__text:empty,
+.lightbox__meta:empty {
+  display: none;
+}
+
+.lightbox__meta {
+  color: rgb(255 255 255 / 0.78);
+  font-size: var(--fs-meta);
+}
+
+.lightbox__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--r-pill);
+  background: rgb(0 14 23 / 0.6);
+  color: #fff;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.lightbox__btn:hover {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.lightbox__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox__btn[hidden] {
+  display: none;
+}
+
+/* Phones: Previous/Next sit in the top bar, left of Close, so they never cover the photo. */
+.lightbox__nav {
+  position: absolute;
+  top: var(--s2);
+  z-index: 1;
+}
+
+.lightbox__nav--next { right: calc(var(--s3) + 44px + var(--s2)); }
+.lightbox__nav--prev { right: calc(var(--s3) + 2 * (44px + var(--s2))); }
+
+.lightbox__flip {
+  transform: scaleX(-1);
+}
+
+/* Larger screens: Previous/Next at the left and right edges, vertically centred. */
+@media (min-width: 640px) {
+  .lightbox__frame {
+    padding: var(--s3) var(--s5) var(--s5);
+  }
+
+  .lightbox__nav {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__nav--prev { right: auto; left: var(--s4); }
+  .lightbox__nav--next { right: var(--s4); }
+}
+
+/* 6. Home photo strip ====================================================== */
+
+.photo-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .photo-strip__grid--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.photo-strip__link {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.photo-strip__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
+  pointer-events: none;
+}
+
+.photo-strip__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--gallery-pos, 50% 50%);
+  filter: var(--img-filter);
+  transition: transform var(--dur) var(--ease);
+}
+
+.photo-strip__link:hover .photo-strip__img {
+  transform: scale(1.02);
+}
+
+/* 7. Reduced motion, print ================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item__link:hover .gallery-item__img,
+  .photo-strip__link:hover .photo-strip__img {
+    transform: none;
+  }
+
+  .lightbox[open],
+  .lightbox[open] .lightbox__figure {
+    animation: none;
+  }
+}
+
+@media print {
+  .gallery-filters,
+  .lightbox {
+    display: none !important;
+  }
+
+  .gallery-album[hidden] {
+    display: block !important;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+  }
+}

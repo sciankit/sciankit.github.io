@@ -1,0 +1,28 @@
+{%- comment -%}
+  One row of the home news list. Ownership: core.
+  Usage: {% include news-item.html item=item %}  (item from _data/news.yml)
+  The trailing link is the first that applies: item.link (external, or an internal path),
+  item.project (/projects/#slug), item.publication (/publications/#id), item.patent
+  (/publications/#patent-<number>).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<li>
+  <time class="dated-list__date" datetime="{{ item.date }}">{{ item.date_label | escape }}</time>
+  <p class="news-text">
+    {%- if item.type == "award" %}<span class="badge badge--award">{% include icon.html name="award" %}Award</span>{% endif %}
+    {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: "₂", "<sub>2</sub>" }}
+    {%- if item.link and item.link != "" %}
+      {%- if item.link contains "://" %}
+    <a href="{{ item.link }}">{{ item.link_label | default: "Link" | escape }}<span class="ext" aria-hidden="true">&#8599;</span></a>
+      {%- else %}
+    <a href="{{ item.link | relative_url }}">{{ item.link_label | default: "Details" | escape }}</a>
+      {%- endif %}
+    {%- elsif item.project and item.project != "" %}
+    <a href="{{ '/projects/' | relative_url }}#{{ item.project }}">Project<span class="visually-hidden"> details</span></a>
+    {%- elsif item.publication and item.publication != "" %}
+    <a href="{{ '/publications/' | relative_url }}#{{ item.publication }}">Details<span class="visually-hidden"> on the Publications page</span></a>
+    {%- elsif item.patent and item.patent != "" %}
+    <a href="{{ '/publications/' | relative_url }}#patent-{{ item.patent }}">Patent<span class="visually-hidden"> {{ item.patent }} details</span></a>
+    {%- endif %}
+  </p>
+</li>

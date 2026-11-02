@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{%- comment -%}
+  Generic page: title block, then the page body.
+  Ownership: core. Front matter:
+    title        h1 (required)
+    eyebrow      small uppercase label above the h1 (optional)
+    description  SEO description (meta tags only; not shown on the page)
+    lede         visible intro under the h1 (optional; first person; inline markdown allowed)
+    width        "prose" (42rem), "page" (60rem, default) or "wide" (75rem)
+    prose        false to drop the .prose long-form styles from the body (for data-driven pages)
+{%- endcomment -%}
+{%- assign _w = page.width | default: "page" -%}
+{%- assign _lede = page.lede -%}
+<article class="page container container--{{ _w }}">
+  <header class="page-header">
+    {%- if page.eyebrow %}
+    <p class="eyebrow">{{ page.eyebrow | escape }}</p>
+    {%- endif %}
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {%- if _lede and _lede != "" %}
+    <p class="page-lede">{{ _lede | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: "₂", "<sub>2</sub>" }}</p>
+    {%- endif %}
+  </header>
+  <div class="page-body{% unless page.prose == false %} prose{% endunless %}">
+{{ content }}
+  </div>
+</article>

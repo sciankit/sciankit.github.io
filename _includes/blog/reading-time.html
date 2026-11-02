@@ -1,0 +1,11 @@
+{%- comment -%}
+  Reading time in whole minutes for a block of rendered HTML (at least 1).
+  Usage: {% capture mins %}{% include blog/reading-time.html html=post.content %}{% endcapture %}
+  Words per minute: site.blog.words_per_minute (default 200). Ownership: blog.
+{%- endcomment -%}
+{%- assign _brt_wpm = site.blog.words_per_minute | default: 200 -%}
+{%- assign _brt_half = _brt_wpm | divided_by: 2 -%}
+{%- assign _brt_words = include.html | strip_html | number_of_words -%}
+{%- assign _brt_min = _brt_words | plus: _brt_half | divided_by: _brt_wpm -%}
+{%- if _brt_min < 1 -%}{%- assign _brt_min = 1 -%}{%- endif -%}
+{{ _brt_min }}

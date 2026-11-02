@@ -1,0 +1,43 @@
+# Degrees, newest first. Field reference: _data/README.md (no GPA, by design).
+
+- degree: "Ph.D."
+  field: "Computational Science and Engineering"
+  institution: "Georgia Institute of Technology"
+  institution_short: "Georgia Tech"
+  location: "Atlanta, GA"
+  start: "2024-08"
+  end: "present"
+  period: "Aug 2024 – present"
+  research_label: "Research"
+  research: "Constant-potential DFT; grand-canonical ML interatomic potentials (GNN)"
+  advisors: ["Dr. Guoxiang (Emma) Hu", "Dr. Victor Fung"]
+  notes: ["Coursework complete; passed the written CSE qualifying exam"]
+  coursework: ["Scientific Machine Learning", "Computational Data Analysis", "Numerical Methods", "Modeling & Simulation", "Algorithms"]
+
+- degree: "M.S."
+  field: "Metallurgical and Materials Engineering"
+  institution: "Indian Institute of Technology Madras"
+  institution_short: "IIT Madras"
+  location: "Chennai, India"
+  start: "2021-08"
+  end: "2024-07"
+  period: "Aug 2021 – Jul 2024"
+  research_label: "Thesis"
+  research: "Theoretical and computational study of 2D materials (DFT, DFT+U, high-throughput screening, Rashba splitting, catalysis)"
+  advisors: ["Dr. Sudip Chakraborty (HRI)", "Prof. Ravi Kumar N.V. (IIT Madras)"]
+  notes: []
+  coursework: []
+
+- degree: "B.Tech."
+  field: "Mechanical and Automation Engineering"
+  institution: "MAIT, GGSIPU, Delhi"
+  institution_short: "MAIT, GGSIPU"
+  location: "Delhi, India"
+  start: "2015-08"
+  end: "2019-06"
+  period: "Aug 2015 – Jun 2019"
+  research_label: "Project"
+  research: "Design, analysis, manufacturing and testing of a plastic brake master cylinder"
+  advisors: []
+  notes: []
+  coursework: []

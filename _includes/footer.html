@@ -1,0 +1,16 @@
+{%- comment -%} Site footer. Ownership: core. {%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__about">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ profile.name | default: site.title | escape }} &middot; {{ profile.location | default: "Atlanta, GA" | escape }}</p>
+      <p>Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: "%-d %b %Y" }}</time></p>
+    </div>
+    <ul class="footer-links" aria-label="Contact and feeds">
+      <li><a href="mailto:{{ profile.email }}">{% include icon.html name="email" %}<span>Email</span></a></li>
+      <li><a href="{{ profile.links.github }}">{% include icon.html name="github" %}<span>GitHub</span></a></li>
+      <li><a href="{{ profile.links.linkedin }}">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}<span>RSS</span></a></li>
+    </ul>
+  </div>
+</footer>

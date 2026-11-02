@@ -1,0 +1,68 @@
+{%- comment -%}
+  Document <head>. Ownership: core. Page hooks (front matter on a page or its layout):
+    math: true        load KaTeX (CSS + JS + auto-render) for \( \) and \[ \] / $$ $$
+    serif: true       load Source Serif 4 (blog post body). The post layout sets it.
+    scripts: [paths]  extra same-origin scripts, loaded with defer after main.js
+  Stylesheet order is fixed: main.css, pages.css, blog.css, gallery.css.
+{%- endcomment -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b141a" media="(prefers-color-scheme: dark)">
+<script>
+  /* Theme and JS flags before first paint. Storage can throw (private mode, blocked site data).
+     A stored theme also sets the browser bar color (theme-color), so a visitor who picked dark on
+     a light-mode phone does not get a white bar. The two colors are --bg in main.css. */
+  (function () {
+    var d = document.documentElement;
+    d.className = d.className.replace(/\bno-js\b/, "js");
+    try {
+      var t = window.localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        d.setAttribute("data-theme", t);
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#0b141a" : "#ffffff");
+      }
+    } catch (e) {}
+  })();
+</script>
+{%- assign _v = site.time | date: "%s" %}
+{%- assign _serif = page.serif | default: layout.serif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lato:ital,wght@0,400;0,700;1,400{% if _serif %}&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400{% endif %}&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ _v }}">
+<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}?v={{ _v }}">
+<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ _v }}">
+<link rel="stylesheet" href="{{ '/assets/css/gallery.css' | relative_url }}?v={{ _v }}">
+{%- if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.renderMathInElement) return;
+    window.renderMathInElement(document.getElementById("main") || document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+{%- endif %}
+<script defer src="{{ '/assets/js/main.js' | relative_url }}?v={{ _v }}"></script>
+{%- for s in layout.scripts %}
+<script defer src="{{ s | relative_url }}?v={{ _v }}"></script>
+{%- endfor %}
+{%- for s in page.scripts %}
+<script defer src="{{ s | relative_url }}?v={{ _v }}"></script>
+{%- endfor %}
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+{% feed_meta %}
+{% seo %}

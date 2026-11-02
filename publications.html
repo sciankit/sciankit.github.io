@@ -1,0 +1,105 @@
+---
+layout: page
+title: "Publications"
+description: "Manuscripts, papers, talks, posters and granted patents by Ankit Bansal."
+permalink: /publications/
+prose: false
+lede: "Manuscripts, talks and posters from my PhD and M.S., a paper from my B.Tech., and seven granted Indian patents."
+# Ownership: pages. Everything comes from _data/publications.yml and _data/patents.yml.
+# Item anchors: #<id> for manuscripts, papers and presentations; #patent-<number> for patents.
+# Unpublished manuscripts: title, authors and status only (no numbers, PDFs or figures).
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign n_ms = pubs.manuscripts | size -%}
+{%- assign n_pa = pubs.earlier_papers | size -%}
+{%- assign n_pr = pubs.presentations | size -%}
+{%- assign n_pt = site.data.patents | size -%}
+{%- assign n_sc = pubs.schools | size -%}
+
+<nav class="pages-toc" aria-label="On this page">
+  <ul>
+    {%- if n_ms > 0 %}<li><a href="#manuscripts">Manuscripts <span class="pages-count">{{ n_ms }}</span></a></li>{% endif %}
+    {%- if n_pa > 0 %}<li><a href="#earlier-paper">{% if n_pa == 1 %}Earlier paper{% else %}Earlier papers{% endif %} <span class="pages-count">{{ n_pa }}</span></a></li>{% endif %}
+    {%- if n_pr > 0 %}<li><a href="#presentations">Talks and posters <span class="pages-count">{{ n_pr }}</span></a></li>{% endif %}
+    {%- if n_pt > 0 %}<li><a href="#patents">Patents <span class="pages-count">{{ n_pt }}</span></a></li>{% endif %}
+    {%- if n_sc > 0 %}<li><a href="#schools">Schools <span class="pages-count">{{ n_sc }}</span></a></li>{% endif %}
+  </ul>
+</nav>
+
+{%- if n_ms > 0 %}
+<section class="section" id="manuscripts" aria-labelledby="manuscripts-title">
+  <h2 class="section-title" id="manuscripts-title">Manuscripts <span class="pages-count">{{ n_ms }}</span></h2>
+  <p class="pubs-intro">These are not yet published, so they have no links. The <a href="{{ '/research/' | relative_url }}">Research</a> page describes the work.</p>
+  <ol class="entry-list pubs-list">
+    {%- for m in pubs.manuscripts %}
+    {% include pages/pub-entry.html pub=m anchor=true related=true %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if n_pa > 0 %}
+<section class="section" id="earlier-paper" aria-labelledby="earlier-paper-title">
+  <h2 class="section-title" id="earlier-paper-title">{% if n_pa == 1 %}Earlier paper{% else %}Earlier papers{% endif %}</h2>
+  <ol class="entry-list pubs-list">
+    {%- for m in pubs.earlier_papers %}
+    {% include pages/pub-entry.html pub=m anchor=true related=true %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if n_pr > 0 %}
+<section class="section" id="presentations" aria-labelledby="presentations-title">
+  <h2 class="section-title" id="presentations-title">Talks and posters <span class="pages-count">{{ n_pr }}</span></h2>
+  <ol class="dated-list dated-list--divided dated-list--stack pubs-pres">
+    {%- for pr in pubs.presentations %}
+    <li id="{{ pr.id }}">
+      <time class="dated-list__date" datetime="{{ pr.date }}">{{ pr.date_label | escape }}</time>
+      <div class="pubs-pres__body">
+        <p class="pubs-pres__kind">{{ pr.type | escape }}{% if pr.award != "" %} <span class="badge badge--award">{% include icon.html name="award" %}{{ pr.award | escape }}</span>{% endif %}</p>
+        <h3 class="pubs-pres__title">{{ pr.title | escape | replace: "₂", "<sub>2</sub>" }}</h3>
+        <p class="pubs-pres__event">{{ pr.event | escape }}{% if pr.location != "" %}, {{ pr.location | escape }}{% endif %}</p>
+        {%- if pr.research and pr.research != "" %}
+          {%- assign _r = site.data.research | where: "slug", pr.research | first -%}
+          {%- if _r %}
+        <p class="pubs-pres__related">Research theme: <a href="{{ '/research/' | relative_url }}#{{ _r.slug }}">{{ _r.title | escape }}</a></p>
+          {%- endif %}
+        {%- elsif pr.project and pr.project != "" %}
+          {%- assign _p = site.data.projects | where: "slug", pr.project | first -%}
+          {%- if _p %}
+        <p class="pubs-pres__related">Project: <a href="{{ '/projects/' | relative_url }}#{{ _p.slug }}">{{ _p.title | escape }}</a></p>
+          {%- endif %}
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if n_pt > 0 %}
+<section class="section" id="patents" aria-labelledby="patents-title">
+  <h2 class="section-title" id="patents-title">Granted patents (India) <span class="pages-count">{{ n_pt }}</span></h2>
+  {% include pages/patent-list.html id_prefix="patent-" projects=true %}
+</section>
+{%- endif %}
+
+{%- if n_sc > 0 %}
+<section class="section" id="schools" aria-labelledby="schools-title">
+  <h2 class="section-title" id="schools-title">Schools and workshops</h2>
+  <ol class="dated-list dated-list--divided dated-list--stack pubs-pres">
+    {%- for s in pubs.schools %}
+    <li id="{{ s.id }}">
+      <time class="dated-list__date" datetime="{{ s.date }}">{{ s.date_label | escape }}</time>
+      <div class="pubs-pres__body">
+        <h3 class="pubs-pres__title">{{ s.title | escape }}</h3>
+        {%- if s.location != "" %}
+        <p class="pubs-pres__event">{{ s.location | escape }}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}

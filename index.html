@@ -1,156 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rutuja Shendage — Biomedical Engineer</title><!-- ✏️ Change your name here -->
-  <meta name="description" content="Biomedical Engineer specializing in medical device design and innovation." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+---
+layout: home
+# Home page. Ownership: core.
+# Facts come from _data/. The short copy below restates _data/profile.yml, research.yml,
+# projects.yml, education.yml and experience.yml; keep it in step with them.
+intro: "Before the PhD I spent about five years designing and simulating hardware with CAD, FEA and CFD, and I am an inventor on seven granted Indian patents."
+# jekyll-seo-tag: mark the home page as being about a person, not a generic website.
+seo:
+  type: Person
+focus:
+  - title: "ML interatomic potentials"
+    text: "Standard short-range ML potentials miss long-range electrostatics and cannot hold an electrode at a fixed potential. I am building GC-QEq, which adds charge equilibration and Ewald electrostatics to a fine-tuned MatterSim network."
+    url: "/research/#gc-qeq"
+    link: "GC-QEq"
+  - title: "Constant-potential DFT"
+    text: "I benchmark constant-potential DFT methods on MoS₂ to find where the approximation holds and where it breaks down. I also use DFT to work out mechanisms for CO₂ reduction, nitrate reduction and oxygen evolution."
+    url: "/research/#constant-potential-dft"
+    link: "Constant-potential DFT"
+  - title: "LLM agents for science and engineering"
+    text: "Paper2Structure reads a materials paper and builds simulation-ready atomic structures. StressLoop writes CAD code for a part, checks it with FEA and revises it until the part carries its load; results so far come from its rule-based baseline."
+    url: "/projects/"
+    link: "Agent projects"
+steps:
+  - years: "2015 – 2019"
+    title: "B.Tech., MAIT Delhi"
+    text: "Mechanical and Automation Engineering. Head of Design for Team Jatayu, Baja SAE."
+  - years: "2019 – 2024"
+    title: "Hardware design and simulation"
+    text: "CAD, FEA and CFD at Chakr Innovation, Innovante and Avishkar Hyperloop. Six granted Indian patents came from this work."
+  - years: "2021 – 2024"
+    title: "M.S., IIT Madras"
+    text: "Metallurgical and Materials Engineering. DFT and DFT+U for 2D materials and catalysis."
+  - years: "2024 – present"
+    title: "Ph.D., Georgia Tech"
+    text: "Computational Science and Engineering. ML interatomic potentials and constant-potential DFT."
+---
+{%- assign p = site.data.profile -%}
+{%- assign news = site.data.news -%}
+{%- assign news_limit = 6 -%}
+{%- comment -%}
+  News: up to 6 items from the last 12 months; everything else goes under "Older news", so the
+  home page never leads with stale items. GitHub rebuilds on every push, which moves the cutoff.
+{%- endcomment -%}
+{%- assign news_cutoff = site.time | date: "%s" | minus: 31536000 | date: "%Y-%m" -%}
+{%- assign news_recent = news | where_exp: "n", "n.date >= news_cutoff" -%}
+{%- assign news_old = news | where_exp: "n", "n.date < news_cutoff" -%}
+{%- assign news_more = news_recent | slice: news_limit, news_recent.size | concat: news_old -%}
+{%- assign featured_research = site.data.research | where: "featured", true -%}
+{%- assign featured = site.data.projects | where: "featured", true -%}
 
-  <!-- ===== NAVIGATION ===== -->
-  <nav>
-    <a href="index.html" class="nav-logo">Rutuja<span>.</span></a><!-- ✏️ Your name/logo -->
-    <button class="nav-toggle" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="pages/projects.html">Projects</a></li>
-      <li><a href="pages/about.html">About</a></li>
-      <li><a href="pages/contact.html">Contact</a></li>
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero__text">
+    <h1 class="hero__name" id="hero-name">{{ p.name | escape }}</h1>
+    <p class="hero__role">{{ p.role | escape }} <span class="nowrap">&middot; {{ p.affiliation_short | escape }}</span></p>
+    <p class="hero__lede">{{ p.tagline | escape }}</p>
+    <p class="hero__bio">{{ page.intro | escape }}</p>
+    <ul class="btn-row hero__links" aria-label="CV and contact">
+      <li><a class="btn btn--primary" href="{{ p.cv.pdf | relative_url }}">{% include icon.html name="download" %}<span>CV (PDF)</span></a></li>
+      <li><a class="btn" href="mailto:{{ p.email }}">{% include icon.html name="email" %}Email</a></li>
+      <li><a class="btn" href="{{ p.links.github }}">{% include icon.html name="github" %}GitHub</a></li>
+      <li><a class="btn" href="{{ p.links.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a></li>
     </ul>
-  </nav>
-
-  <div class="page-wrapper">
-
-    <!-- ===== HERO ===== -->
-    <section class="hero section">
-      <div class="container">
-        <div class="hero-inner">
-          <!-- Left: text -->
-          <div class="hero-content">
-            <span class="section-label">Biomedical Engineer</span><!-- ✏️ Tagline -->
-            <h1><em>Rutuja Shendage</em></h1><!-- ✏️ Your name -->
-            <p>
-              I develop innovative medical devices and solutions that improve patient outcomes.
-              Specialized in product design, biomechanics, and regulatory strategy.
-            </p><!-- ✏️ Your bio intro -->
-            <div class="hero-ctas">
-              <a href="pages/projects.html" class="btn btn-primary">View my work →</a>
-              <a href="pages/contact.html" class="btn btn-outline">Get in touch</a>
-            </div>
-          </div>
-
-          <!-- Right: photo -->
-          <div class="hero-photo-wrap">
-            <!--
-              ✏️ TO ADD YOUR PHOTO:
-              1. Put your photo in the "images" folder (create it next to index.html)
-              2. Replace the <div> below with:
-                 
-            -->
-            <img src="images/rutuja.jfif" alt="Rutuja Shendage" class="hero-photo" />
-            <div class="hero-photo-ring"></div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll">scroll</div>
-    </section>
-
-    <!-- ===== SKILLS STRIP ===== -->
-    <section class="skills-strip">
-      <div class="container">
-        <div class="skills-strip-inner">
-          <!-- ✏️ Edit or add your skills here -->
-          <span class="skill-tag">Medical Device Design</span>
-          <span class="skill-tag">Biomechanics</span>
-          <span class="skill-tag">CAD/Modeling</span>
-          <span class="skill-tag">Regulatory Affairs</span>
-          <span class="skill-tag">Clinical Engineering</span>
-          <span class="skill-tag">Project Management</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FEATURED PROJECTS ===== -->
-    <section class="section">
-      <div class="container">
-        <span class="section-label">Featured work</span>
-        <h2 style="margin-bottom: 2.5rem;">Selected projects</h2>
-
-        <div class="featured-grid">
-          <!-- ✏️ FEATURED PROJECT 1 — Edit title, description, tags, and link -->
-          <div class="featured-card fade-in">
-            <div class="featured-card-img">🌿</div><!-- ✏️ Replace emoji with <img src="..." alt="..."> -->
-            <div class="featured-card-body">
-              <h3>Project 1</h3>
-              <p>Description</p>
-              <div class="card-tags">
-                <span class="card-tag">Branding</span>
-                <span class="card-tag">Print</span>
-              </div>
-              <a href="pages/projects/bloom-studio.html" class="btn btn-outline" style="font-size:0.85rem; padding: 0.6rem 1.4rem;">View project →</a>
-            </div>
-          </div>
-
-          <!-- ✏️ FEATURED PROJECT 2 -->
-          <div class="featured-card fade-in">
-            <div class="featured-card-img">📱</div>
-            <div class="featured-card-body">
-              <h3>Mobile App — Calm Daily</h3>
-              <p>UX/UI design for a mindfulness app focused on gentle habits and accessible onboarding.</p>
-              <div class="card-tags">
-                <span class="card-tag">UX Design</span>
-                <span class="card-tag">Mobile</span>
-              </div>
-              <a href="pages/projects/calm-daily.html" class="btn btn-outline" style="font-size:0.85rem; padding: 0.6rem 1.4rem;">View project →</a>
-            </div>
-          </div>
-        </div>
-
-        <div style="text-align:center; margin-top: 3rem;">
-          <a href="pages/projects.html" class="btn btn-primary">See all projects →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== BRIEF ABOUT ===== -->
-    <section class="section" style="background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
-      <div class="container" style="max-width: 700px; text-align: center;">
-        <span class="section-label">About</span>
-        <h2 style="margin-bottom: 1.5rem;">Engineering for Better Healthcare</h2><!-- ✏️ Your headline -->
-        <p style="color: var(--color-muted); font-size: 1.05rem; margin-bottom: 2rem;">
-          I combine technical expertise with user-centered design to develop medical devices
-          that make a real difference. From concept through commercialization, I focus on
-          delivering products that meet rigorous standards while solving critical clinical challenges.
-        </p><!-- ✏️ Your short bio -->
-        <a href="pages/about.html" class="btn btn-outline">Learn more about me</a>
-      </div>
-    </section>
-
   </div>
+</section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-logo">Rutuja<span style="color:var(--color-accent);">.</span></div><!-- ✏️ Your name -->
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="pages/projects.html">Projects</a></li>
-          <li><a href="pages/about.html">About</a></li>
-          <li><a href="pages/contact.html">Contact</a></li>
-        </ul>
-        <p class="footer-copy">© <span id="current-year"></span> Rutuja Shendage. Made with care.</p><!-- ✏️ Your name -->
-      </div>
-    </div>
-  </footer>
+<section class="section" aria-labelledby="focus-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="focus-title">What I work on</h2>
+  </div>
+  <ul class="focus-grid">
+    {%- for f in page.focus %}
+    <li class="focus">
+      <h3 class="focus__title">{{ f.title | escape }}</h3>
+      <p class="focus__text">{{ f.text | escape | replace: "₂", "<sub>2</sub>" }}</p>
+      <a class="arrow-link" href="{{ f.url | relative_url }}">{{ f.link | escape }} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
+<section class="section" aria-labelledby="news-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="news-title">News</h2>
+  </div>
+  {%- if news_recent.size > 0 %}
+  <ol class="dated-list dated-list--stack news-list">
+    {%- for item in news_recent limit: news_limit %}
+    {% include news-item.html item=item %}
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+  {%- if news_more.size > 0 %}
+  <details class="disclosure news-more">
+    <summary>Older news ({{ news_more.size }}) {% include icon.html name="chevron" %}</summary>
+    <ol class="dated-list dated-list--stack news-list disclosure__body">
+      {%- for item in news_more %}
+      {% include news-item.html item=item %}
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endif %}
+</section>
+
+<section class="section" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="work-title">Selected work</h2>
+  </div>
+  <ul class="card-grid">
+    {%- for r in featured_research %}
+    <li>
+      <article class="card card--link">
+        <p class="card__eyebrow">Research &middot; {{ r.period | escape }}</p>
+        <h3 class="card__title"><a class="card__link" href="{{ '/research/' | relative_url }}#{{ r.slug }}">{{ r.card_title | default: r.title | escape }}</a></h3>
+        <p class="card__text">{{ r.one_line | escape | replace: "₂", "<sub>2</sub>" }}</p>
+        <div class="card__footer">
+          <ul class="tag-list" aria-label="Methods">
+            {%- for t in r.methods limit: 3 %}
+            <li class="tag">{{ t | escape | replace: "₂", "<sub>2</sub>" }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if r.card_note and r.card_note != "" %}
+          <p class="meta card__note">{{ r.card_note | escape }}</p>
+          {%- endif %}
+        </div>
+      </article>
+    </li>
+    {%- endfor %}
+    {%- for proj in featured %}
+    {%- case proj.context -%}
+      {%- when "personal" -%}{%- assign ctx = "Personal project" -%}
+      {%- when "hackathon" -%}{%- assign ctx = "Hackathon" -%}
+      {%- when "team" -%}{%- assign ctx = "Team project" -%}
+      {%- when "industry" -%}{%- assign ctx = "Industry" -%}
+      {%- when "research" -%}{%- assign ctx = "Research" -%}
+      {%- when "course" -%}{%- assign ctx = "Course project" -%}
+      {%- else -%}{%- assign ctx = "Project" -%}
+    {%- endcase %}
+    <li>
+      {%- comment -%} No card__media here: project pictures show on /projects/, so the 2 x 2 cards stay even. {%- endcomment %}
+      <article class="card card--link">
+        <p class="card__eyebrow">{{ ctx }} &middot; {{ proj.period | escape }}</p>
+        <h3 class="card__title"><a class="card__link" href="{{ '/projects/' | relative_url }}#{{ proj.slug }}">{{ proj.title | escape }}</a></h3>
+        <p class="card__text">{{ proj.one_line | escape }}</p>
+        <div class="card__footer">
+          <ul class="tag-list" aria-label="Topics">
+            {%- for t in proj.tags limit: 3 %}
+            <li class="tag">{{ t | escape }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if proj.links.size > 0 %}
+          <ul class="card__links">
+            {%- for l in proj.links %}
+            <li><a href="{{ l.url }}">{{ l.label | escape }}<span class="visually-hidden"> for {{ proj.title | escape }}</span><span class="ext" aria-hidden="true">&#8599;</span></a></li>
+            {%- endfor %}
+          </ul>
+          {%- elsif proj.note and proj.note != "" %}
+          <p class="meta card__note">{% include icon.html name="lock" px=14 %}<span>{{ proj.note | escape }}</span></p>
+          {%- endif %}
+        </div>
+      </article>
+    </li>
+    {%- endfor %}
+  </ul>
+  <div class="section-foot">
+    <a class="arrow-link" href="{{ '/research/' | relative_url }}">All research <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="arrow-link" href="{{ '/projects/' | relative_url }}">All projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="arrow-link" href="{{ '/publications/' | relative_url }}">Publications <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="path-title">
+  <div class="section-head">
+    <h2 class="eyebrow" id="path-title">Background</h2>
+  </div>
+  <ol class="steps">
+    {%- for s in page.steps %}
+    <li class="step{% if forloop.last %} step--current{% endif %}">
+      <p class="step__years">{{ s.years | escape }}</p>
+      <h3 class="step__title">{{ s.title | escape }}</h3>
+      <p class="step__text">{{ s.text | escape }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+  <div class="section-foot">
+    <a class="arrow-link" href="{{ '/cv/' | relative_url }}">Full CV <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+{% include latest-posts.html %}
+{% include photo-strip.html %}

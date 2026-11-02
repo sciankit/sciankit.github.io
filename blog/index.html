@@ -1,0 +1,55 @@
+---
+layout: page
+title: "Blog"
+description: "Posts by Ankit Bansal on simulation, machine learning and LLM agents for engineering."
+lede: "Notes on the tools I build and the methods behind them: simulation, machine learning and LLM agents for engineering."
+permalink: /blog/
+prose: false
+---
+{%- comment -%}
+  Blog index: tag links and feed link, then every post grouped by year (newest first).
+  The tag pills and the "All tags" link appear once there are at least 3 posts; with fewer, they
+  only repeat the posts' own tags. /blog/tags/ is still built (post rows link to it).
+  Ownership: blog. Rows come from _includes/blog/post-row.html.
+{%- endcomment -%}
+{%- assign _bi_posts = site.posts -%}
+{%- if _bi_posts.size > 0 -%}
+{%- capture _bi_names -%}{%- for _bi_t in site.tags -%}{{ _bi_t[0] }}{%- unless forloop.last -%}|~|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign _bi_tags = _bi_names | split: "|~|" | sort_natural %}
+{%- assign _bi_show_tags = false -%}
+{%- if _bi_posts.size >= 3 and _bi_tags.size > 0 -%}{%- assign _bi_show_tags = true -%}{%- endif %}
+<div class="blog-bar{% unless _bi_show_tags %} blog-bar--links-only{% endunless %}">
+  {%- if _bi_show_tags %}
+  <nav class="blog-bar__tags" aria-label="Tags">
+    <ul class="tag-list">
+      {%- for _bi_t in _bi_tags %}
+      <li><a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ _bi_t | slugify }}">{{ _bi_t | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+  <ul class="blog-bar__links">
+    {%- if _bi_show_tags %}
+    <li><a class="icon-link" href="{{ '/blog/tags/' | relative_url }}">{% include icon.html name="tag" %}<span>All tags</span></a></li>
+    {%- endif %}
+    <li><a class="icon-link" href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}<span>RSS feed</span></a></li>
+  </ul>
+</div>
+
+{%- assign _bi_years = _bi_posts | group_by_exp: "_bi_p", "_bi_p.date | date: '%Y'" %}
+{%- for _bi_y in _bi_years %}
+<section class="blog-year" aria-labelledby="year-{{ _bi_y.name }}">
+  <h2 class="eyebrow blog-year__title" id="year-{{ _bi_y.name }}">{{ _bi_y.name }}</h2>
+  <ol class="dated-list dated-list--blog dated-list--divided dated-list--stack blog-list">
+    {%- for _bi_p in _bi_y.items %}
+    {% include blog/post-row.html post=_bi_p %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+{%- else %}
+<div class="blog-empty">
+  <p class="blog-empty__title">No posts yet.</p>
+  <p>Add the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a> to a feed reader to see new posts when they appear.</p>
+</div>
+{%- endif %}

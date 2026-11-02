@@ -1,0 +1,23 @@
+{%- comment -%}
+  Full-screen photo viewer, driven by assets/js/gallery.js. Ownership: gallery.
+  A closed <dialog> is never shown, so without JS this markup is inert and each thumbnail
+  simply links to its full-size JPEG.
+{%- endcomment -%}
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer" data-lightbox>
+  <div class="lightbox__frame">
+    <div class="lightbox__bar">
+      <p class="lightbox__counter" aria-hidden="true" data-lb-counter></p>
+      <button type="button" class="lightbox__btn lightbox__close" aria-label="Close photo viewer" data-lb-close>{% include icon.html name="close" px=22 %}</button>
+    </div>
+    <figure class="lightbox__figure">
+      <div class="lightbox__stage" data-lb-stage></div>
+      <figcaption class="lightbox__caption">
+        <span class="lightbox__text" data-lb-text></span>
+        <span class="lightbox__meta" data-lb-meta></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label="Previous photo" data-lb-prev>{% include icon.html name="arrow" px=22 class="lightbox__flip" %}</button>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" aria-label="Next photo" data-lb-next>{% include icon.html name="arrow" px=22 %}</button>
+    <p class="visually-hidden" aria-live="polite" data-lb-status></p>
+  </div>
+</dialog>

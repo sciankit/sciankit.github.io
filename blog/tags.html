@@ -1,0 +1,44 @@
+---
+layout: page
+title: "Tags"
+eyebrow: "Blog"
+description: "Blog posts by Ankit Bansal, grouped by tag."
+lede: "Every post, grouped by topic."
+permalink: /blog/tags/
+prose: false
+---
+{%- comment -%}
+  Tag index without plugins: one section per tag, with id="<tag | slugify>", so posts can link to
+  /blog/tags/#<slug>. Tags are sorted case-insensitively; posts newest first. Ownership: blog.
+{%- endcomment -%}
+{%- capture _bt_names -%}{%- for _bt_t in site.tags -%}{{ _bt_t[0] }}{%- unless forloop.last -%}|~|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign _bt_tags = _bt_names | split: "|~|" | sort_natural -%}
+{%- if _bt_tags.size > 0 %}
+<nav class="blog-bar blog-bar--tags" aria-label="Jump to a tag">
+  <ul class="tag-list">
+    {%- for _bt_t in _bt_tags %}
+    <li><a class="tag" href="#{{ _bt_t | slugify }}">{{ _bt_t | escape }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+
+{%- for _bt_t in _bt_tags %}
+{%- assign _bt_slug = _bt_t | slugify %}
+{%- assign _bt_posts = site.tags[_bt_t] | sort: "date" | reverse %}
+<section class="tag-group" aria-labelledby="{{ _bt_slug }}">
+  <h2 class="tag-group__title" id="{{ _bt_slug }}">{{ _bt_t | escape }} <span class="tag-group__count">{{ _bt_posts.size }} {% if _bt_posts.size == 1 %}post{% else %}posts{% endif %}</span></h2>
+  <ol class="dated-list dated-list--blog dated-list--divided dated-list--stack blog-list">
+    {%- for _bt_p in _bt_posts %}
+    {% include blog/post-row.html post=_bt_p compact=true %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+{%- else %}
+<div class="blog-empty">
+  <p class="blog-empty__title">No tags yet.</p>
+  <p>Tags appear here once a post lists them in its front matter.</p>
+</div>
+{%- endif %}
+
+<p class="blog-back"><a class="arrow-link arrow-link--back" href="{{ '/blog/' | relative_url }}"><span class="arrow" aria-hidden="true">&larr;</span> All posts</a></p>

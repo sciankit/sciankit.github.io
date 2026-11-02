@@ -1,0 +1,1754 @@
+/* ==========================================================================
+   main.css: design system and shared components for sciankit.github.io
+   Ownership: core. Section styles go in pages.css, blog.css or gallery.css.
+   Plain CSS (GitHub Pages runs no build step). Reference: DESIGN.md.
+
+   Contents
+     1. Tokens (light, dark, data-theme overrides)
+     2. Reset and base elements
+     3. Layout: containers, gutters, main, page header, sections
+     4. Header and navigation
+     5. Footer
+     6. Links, buttons, arrow links, icon links
+     7. Tags, badges, notes
+     8. Cards and card grid
+     9. Lists: dated list (meta | content), entries, timeline
+    10. Prose (long-form markdown) and code
+    11. Home page
+    12. Utilities
+    13. Motion, print
+   ========================================================================== */
+
+/* 1. Tokens ================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Color (WCAG ratios against --bg / --surface are in DESIGN.md) */
+  --bg: #ffffff;
+  --surface: #f3f6f8;
+  --text: #000e17;
+  --muted: #4d5b66;
+  --border: #d9e1e7;
+  --border-strong: #b7c4cd;
+  --accent: #01415f;
+  --accent-hover: #015f87;
+  --accent-soft: #e4eef3;
+  --link: #01557c;
+  --focus: #1478b0;
+  --on-accent: #ffffff;
+  --header-bg: rgb(255 255 255 / 0.92);
+  --overlay: rgb(0 14 23 / 0.92);
+  --shadow-1: 0 1px 2px rgb(0 14 23 / 0.06);
+  --shadow-2: 0 6px 16px rgb(0 14 23 / 0.1);
+  --scroll-shade: rgb(0 14 23 / 0.16);  /* edge shadow on code and math that scroll sideways */
+  --img-filter: none;
+
+  /* Syntax highlighting (Rouge classes), each >= 5:1 on --surface */
+  --code-comment: #5b6a75;
+  --code-keyword: #01415f;
+  --code-string: #2b6a3f;
+  --code-number: #8a4b08;
+  --code-name: #6b3fa0;
+
+  /* Type */
+  --font-sans: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(2.125rem, 1.5rem + 2.4vw, 2.75rem);
+  --fs-h1: clamp(1.875rem, 1.5rem + 1.5vw, 2.25rem);
+  --fs-h2: 1.5rem;
+  --fs-h3: 1.125rem;
+  --fs-lede: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-post: 1.125rem;
+  --fs-ui: 0.9375rem;
+  --fs-meta: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+  --fs-mono: 0.8125rem;
+  --fs-code: 0.875rem;
+  --fs-tag: 0.75rem;
+
+  /* Space scale */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+
+  /* Layout */
+  --gutter: 1rem;
+  --w-prose: 42rem;
+  --w-page: 60rem;
+  --w-wide: 75rem;
+  --measure: 68ch;
+  --header-h: 4rem;
+  --section-gap: var(--s7);
+  /* Meta column (dates, periods, status, patent numbers) on inner pages, from 640px.
+     Every "meta | content" layout uses these two, so content starts at the same x on every page. */
+  --meta-col: 9.5rem;
+  --meta-gap: var(--s6);
+
+  /* Shape */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --dur: 160ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Dark tokens: system preference unless the visitor picked light ...
+   (screen only, so a dark-mode computer still prints dark text on white paper) */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b141a;
+    --surface: #121e26;
+    --text: #e3eaee;
+    --muted: #9eafba;
+    --border: #26353f;
+    --border-strong: #3a4d5a;
+    --accent: #7cc4e4;
+    --accent-hover: #a8dbf1;
+    --accent-soft: #15303d;
+    --link: #8fcdea;
+    --focus: #5fb8e0;
+    --on-accent: #0b141a;
+    --header-bg: rgb(11 20 26 / 0.92);
+    --shadow-1: none;
+    --shadow-2: none;
+    --scroll-shade: rgb(0 0 0 / 0.55);
+    --img-filter: brightness(0.92);
+    --code-comment: #8a9ba6;
+    --code-keyword: #8fcdea;
+    --code-string: #9fd59a;
+    --code-number: #f0b37a;
+    --code-name: #c9a7f0;
+  }
+}
+
+/* ... and when the visitor picked dark with the toggle. Keep in sync with the block above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b141a;
+  --surface: #121e26;
+  --text: #e3eaee;
+  --muted: #9eafba;
+  --border: #26353f;
+  --border-strong: #3a4d5a;
+  --accent: #7cc4e4;
+  --accent-hover: #a8dbf1;
+  --accent-soft: #15303d;
+  --link: #8fcdea;
+  --focus: #5fb8e0;
+  --on-accent: #0b141a;
+  --header-bg: rgb(11 20 26 / 0.92);
+  --shadow-1: none;
+  --shadow-2: none;
+  --scroll-shade: rgb(0 0 0 / 0.55);
+  --img-filter: brightness(0.92);
+  --code-comment: #8a9ba6;
+  --code-keyword: #8fcdea;
+  --code-string: #9fd59a;
+  --code-number: #f0b37a;
+  --code-name: #c9a7f0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+    --section-gap: var(--s8);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+/* 2. Reset and base ======================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s4);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, dl, dd, figure, blockquote, pre {
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: 1.15; letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.35; }
+h4 { font-size: 1rem; line-height: 1.4; }
+
+p, li, dd, figcaption {
+  text-wrap: pretty;
+}
+
+ul, ol {
+  padding-left: 1.25em;
+}
+
+img, picture, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+strong, b {
+  font-weight: 700;
+}
+
+small {
+  font-size: var(--fs-meta);
+}
+
+/* Chemical subscripts (CO<sub>2</sub>). Templates turn the Unicode ₂/₀ in _data into <sub>, because the
+   web fonts have no subscript digits and the fallback font would show through. */
+sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: -0.25em;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Links: body links are always underlined (link color is close to text color). */
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#main:focus {
+  outline: none;
+}
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--s4);
+  top: -6rem;
+  z-index: 100;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--s4);
+  color: var(--on-accent);
+}
+
+/* 3. Layout ================================================================ */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--w-page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--prose { max-width: calc(var(--w-prose) + 2 * var(--gutter)); }
+.container--page { max-width: calc(var(--w-page) + 2 * var(--gutter)); }
+.container--wide { max-width: calc(var(--w-wide) + 2 * var(--gutter)); }
+
+.site-main {
+  flex: 1 0 auto;
+  padding-block: var(--s6) var(--s8);
+}
+
+@media (min-width: 640px) {
+  .site-main {
+    padding-block: var(--s8) var(--s9);
+  }
+}
+
+/* Page title block (page.html, post.html) */
+.page-header {
+  margin-bottom: var(--s7);
+}
+
+.page-header .eyebrow {
+  margin-bottom: var(--s2);
+}
+
+.page-title {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.page-lede {
+  margin-top: var(--s3);
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+}
+
+/* Sections: an eyebrow h2, optional "more" link, then content. */
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.section-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s5);
+}
+
+/* Small uppercase label. Use as the h2 of home sections, or above a page title. */
+.eyebrow {
+  color: var(--muted);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Regular section heading for inner pages (Manuscripts, Experience, ...). */
+.section-title {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  margin-bottom: var(--s5);
+}
+
+.subsection-title {
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+  margin-bottom: var(--s4);
+}
+
+/* 4. Header and navigation ================================================= */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s5);
+  min-height: var(--header-h);
+}
+
+.site-title {
+  margin-right: auto;
+  padding-block: var(--s3);
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-block;
+  padding-block: var(--s2);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-link[aria-current] {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.icon-button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Theme toggle: show the icon of the theme it switches to. Hidden without JS. */
+.no-js .theme-toggle { display: none; }
+.theme-toggle__sun { display: none; }
+:root[data-theme="dark"] .theme-toggle__sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__moon { display: none; }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle__moon { display: none; }
+}
+
+/* Below 640px: row 1 is the name and the theme toggle, row 2 the nav links spread across the width.
+   No menu button and no JavaScript: the six links fit on one row down to 360px (smaller type below
+   375px), and still wrap cleanly on anything narrower. */
+@media (max-width: 639.98px) {
+  .site-header__inner {
+    padding-top: var(--s1);
+  }
+
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    padding-bottom: var(--s1);
+  }
+
+  .nav-list {
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+}
+
+@media (max-width: 374.98px) {
+  .nav-link {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: calc(var(--header-h) + var(--s4));
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+    .site-header {
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-title {
+    margin-right: auto;
+  }
+
+  .site-header__actions {
+    margin-right: -0.5rem;
+  }
+}
+
+/* 5. Footer ================================================================ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--s6) 0 var(--s7);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4) var(--s6);
+}
+
+.site-footer__about p + p {
+  margin-top: var(--s1);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* 6. Links, buttons ======================================================== */
+
+/* Link without underline (titles, nav-like rows). Underline returns on hover. */
+.link-plain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-plain:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Text link with a leading 16px icon. */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 2.5rem;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.btn--sm {
+  min-height: 2rem;
+  padding: 0.3125rem 0.75rem;
+  font-size: var(--fs-meta);
+}
+
+.btn .icon {
+  opacity: 0.9;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "All posts ->" style link */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--accent);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.arrow-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.arrow-link .arrow {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+.arrow-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.arrow-link--back:hover .arrow {
+  transform: translateX(-3px);
+}
+
+/* External-link marker: <span class="ext" aria-hidden="true">↗</span> */
+.ext {
+  display: inline-block;
+  margin-left: 0.125em;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+/* 7. Tags, badges, notes =================================================== */
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-tag);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+a.tag {
+  text-decoration: none;
+}
+
+a.tag:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+/* Awards use the same soft badge as statuses; the ribbon icon tells them apart. */
+.badge--award {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge--outline {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding-block: calc(0.125rem - 1px);
+}
+
+.badge .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Boxed aside, e.g. "Code is not public yet." */
+.note {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+/* 8. Cards ================================================================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.card__eyebrow {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.card__title {
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+}
+
+.card__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Stretched link: the title link covers the whole card. */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.card__text {
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+
+.card__media {
+  overflow: hidden;
+  margin: -1.25rem -1.25rem var(--s2);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--img-filter);
+}
+
+.card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: auto;
+  padding-top: var(--s2);
+}
+
+/* Links inside a stretched-link card sit above the overlay. */
+.card__links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-meta);
+}
+
+.card__links a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-weight: 700;
+}
+
+.card__note {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.card--link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
+}
+
+.card--link:hover .card__title a {
+  color: var(--accent-hover);
+}
+
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card__link:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 9. Lists ================================================================= */
+
+/* Two-column "meta | content" list: news, presentations, blog index rows.
+   <ol class="dated-list"><li><time class="dated-list__date">Oct 2026</time><div>...</div></li></ol> */
+.dated-list {
+  --date-col: 6rem;
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dated-list > li {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s1) var(--s4);
+}
+
+.dated-list__date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.dated-list--wide { --date-col: 8rem; }
+.dated-list--blog { --date-col: 7.5rem; }
+
+/* From 640px every dated list shares the site-wide meta column. */
+@media (min-width: 640px) {
+  .dated-list,
+  .dated-list--wide,
+  .dated-list--blog {
+    --date-col: var(--meta-col);
+  }
+
+  .dated-list > li {
+    column-gap: var(--meta-gap);
+  }
+}
+
+.dated-list--divided {
+  gap: 0;
+}
+
+.dated-list--divided > li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.dated-list--divided > li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 639.98px) {
+  .dated-list--stack > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* Entry: publications, experience, education.
+   <article class="entry"><h3 class="entry__title">...</h3><p class="entry__meta">...</p>...</article> */
+.entry-list {
+  display: grid;
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+}
+
+.entry__title {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.entry__org {
+  font-weight: 400;
+}
+
+.entry__meta {
+  margin-top: 0.125rem;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.entry__authors {
+  margin-top: var(--s1);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+
+.entry__authors .self {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.entry__venue {
+  font-style: italic;
+}
+
+.entry__desc {
+  margin-top: var(--s2);
+  max-width: var(--measure);
+}
+
+.entry__bullets {
+  margin: var(--s2) 0 0;
+  padding-left: 1.125rem;
+  max-width: var(--measure);
+}
+
+.entry__bullets li + li {
+  margin-top: var(--s1);
+}
+
+.entry__bullets li::marker {
+  color: var(--muted);
+}
+
+.entry__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Timeline: experience and education (date column, vertical line, accent dots).
+   <ol class="timeline"><li class="timeline__item"><p class="timeline__date">...</p>
+   <div class="timeline__body">...</div></li></ol> */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Below 640px the date sits above the entry, on the line, with the dot. */
+.timeline__date {
+  position: relative;
+  padding-left: var(--s5);
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.55;
+}
+
+.timeline__date::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline__body {
+  position: relative;
+  padding: var(--s1) 0 var(--s6) var(--s5);
+  border-left: 1px solid var(--border);
+}
+
+.timeline__item:last-child .timeline__body {
+  padding-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .timeline__item {
+    grid-template-columns: var(--meta-col) minmax(0, 1fr);
+    column-gap: var(--meta-gap);
+  }
+
+  .timeline__date {
+    padding: 0.2rem 0 0;
+    border-left: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .timeline__date::before {
+    content: none;
+  }
+
+  .timeline__body {
+    padding-top: 0;
+  }
+
+  .timeline__body::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 0.55rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+/* Disclosure: <details class="disclosure"><summary>More news</summary>...</details> */
+.disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  list-style: none;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.disclosure > summary .icon {
+  transition: transform var(--dur) var(--ease);
+}
+
+.disclosure[open] > summary .icon {
+  transform: rotate(180deg);
+}
+
+.disclosure__body {
+  margin-top: var(--s4);
+}
+
+/* 10. Prose and code ======================================================= */
+
+/* Long-form markdown. page.html wraps bodies in .prose unless `prose: false`. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  font-size: var(--fs-h2);
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: var(--fs-h3);
+}
+
+.prose h4 {
+  margin-top: 1.5rem;
+}
+
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose blockquote {
+  padding-left: var(--s4);
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.prose blockquote > * + * {
+  margin-top: 0.75em;
+}
+
+.prose hr {
+  margin-block: 2.5rem;
+}
+
+.prose img {
+  border-radius: var(--r-sm);
+}
+
+.prose figure img {
+  margin-inline: auto;
+}
+
+.prose figcaption,
+figcaption {
+  margin-top: var(--s2);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+
+.prose th,
+.prose td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 700;
+  border-bottom-color: var(--border-strong);
+}
+
+.prose dt {
+  font-weight: 700;
+}
+
+.prose dd {
+  margin-left: var(--s4);
+}
+
+/* Inline code */
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 0.9em;
+}
+
+/* Code blocks (kramdown + Rouge output: div.highlighter-rouge > div.highlight > pre.highlight > code) */
+/* A block that scrolls sideways shows a soft shadow at the edge that has more to see. The two
+   "local" covers move with the content and hide each shadow once that edge is reached. */
+pre {
+  overflow-x: auto;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--scroll-shade), transparent) left / 0.875rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--scroll-shade), transparent) right / 0.875rem 100% no-repeat scroll,
+    var(--surface);
+  font-size: var(--fs-code);
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cd,
+.highlight .cs, .highlight .cp, .highlight .cpf { color: var(--code-comment); font-style: italic; }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kt, .highlight .ow { color: var(--code-keyword); font-weight: 700; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .sb,
+.highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .ss, .highlight .dl { color: var(--code-string); }
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .mo, .highlight .il, .highlight .mx { color: var(--code-number); }
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nn { color: var(--code-name); }
+.highlight .nb, .highlight .bp { color: var(--code-keyword); }
+.highlight .nd, .highlight .na { color: var(--code-name); }
+.highlight .gd { color: var(--code-number); }
+.highlight .gi { color: var(--code-string); }
+.highlight .err { color: inherit; background: none; }
+
+/* KaTeX: long display equations scroll instead of overflowing. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--s1);
+  background:
+    linear-gradient(to right, var(--bg) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--scroll-shade), transparent) left / 0.875rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--scroll-shade), transparent) right / 0.875rem 100% no-repeat scroll;
+}
+
+/* 11. Home ================================================================= */
+
+.hero__name {
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hero__role {
+  margin-top: var(--s2);
+  color: var(--muted);
+  font-size: var(--fs-lede);
+  line-height: 1.4;
+}
+
+.hero__lede {
+  margin-top: var(--s5);
+  max-width: 36rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.hero__bio {
+  margin-top: var(--s3);
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.hero .btn-row {
+  margin-top: var(--s5);
+}
+
+/* Phones: CV and contact links as an even 2 x 2 grid, CV first. */
+@media (max-width: 479.98px) {
+  .hero .btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero .btn {
+    width: 100%;
+  }
+}
+
+/* "What I work on": three topics with a top rule */
+.focus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .focus-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6);
+  }
+}
+
+.focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+}
+
+.focus::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.focus__text {
+  margin-top: var(--s2);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.6;
+}
+
+.focus .arrow-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: var(--s3);
+  font-size: var(--fs-meta);
+}
+
+/* From 768px the three columns share rows (title, text, link), so a title that wraps to two lines
+   does not push its text and link below the others. */
+@media (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .focus {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .focus .arrow-link {
+      align-self: end;
+    }
+  }
+}
+
+/* News */
+.news-text {
+  max-width: var(--measure);
+  font-size: var(--fs-ui);
+  line-height: 1.6;
+}
+
+.news-text .badge {
+  margin-right: 0.375rem;
+}
+
+.news-text a {
+  white-space: nowrap;
+}
+
+.news-more {
+  margin-top: var(--s4);
+}
+
+/* Path: four steps joined by a line with dots */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: 0 0 var(--s5) var(--s5);
+  border-left: 1px solid var(--border);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  top: 0.3rem;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.step--current::before {
+  background: var(--accent);
+}
+
+.step__years {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.55;
+}
+
+.step__title {
+  margin-top: var(--s1);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.step__text {
+  margin-top: var(--s1);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s5);
+    padding-top: var(--s4);
+  }
+
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .step {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .step::before {
+    left: 0;
+    top: calc(-1 * var(--s4) - 4px);
+  }
+
+  /* Shared rows (years, title, text), so a two-line title does not push its text down. */
+  @supports (grid-template-rows: subgrid) {
+    .step {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      align-content: start;
+      row-gap: 0;
+    }
+  }
+}
+
+/* 12. Utilities ============================================================ */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow > * + * {
+  margin-top: var(--flow-space, 1em);
+}
+
+.lede {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.muted { color: var(--muted); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.small { font-size: var(--fs-meta); }
+.measure { max-width: var(--measure); }
+.nowrap { white-space: nowrap; }
+
+.surface {
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.mt-0 { margin-top: 0 !important; }
+.mt-2 { margin-top: var(--s2) !important; }
+.mt-4 { margin-top: var(--s4) !important; }
+.mt-5 { margin-top: var(--s5) !important; }
+.mt-6 { margin-top: var(--s6) !important; }
+
+/* 13. Motion and print ===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card--link:hover,
+  .arrow-link:hover .arrow,
+  .arrow-link--back:hover .arrow {
+    transform: none;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --muted: #333333;
+    --border: #bbbbbb;
+    --accent: #000000;
+    --accent-soft: #eeeeee;
+    --link: #000000;
+    --on-accent: #ffffff;
+    --shadow-1: none;
+    --shadow-2: none;
+    --img-filter: none;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .skip-link,
+  .site-nav,
+  .site-header__actions,
+  .footer-links,
+  .section-foot,
+  .card__links {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static;
+    border-bottom: 0;
+  }
+
+  .site-main {
+    padding-block: 0;
+  }
+
+  .card,
+  .entry,
+  .timeline__item,
+  .dated-list > li {
+    break-inside: avoid;
+  }
+
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  details > *:not(summary) {
+    display: block;
+  }
+}

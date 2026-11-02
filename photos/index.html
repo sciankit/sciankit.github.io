@@ -1,0 +1,86 @@
+---
+layout: page
+title: "Photos"
+description: "Photos and screenshots by Ankit Bansal, starting with the simulation and design tools he builds."
+lede: "Screenshots from the simulation and design tools I build. Select one to see it full size."
+permalink: /photos/
+width: page
+prose: false
+body_class: "page-photos"
+scripts:
+  - /assets/js/gallery.js
+# Ownership: gallery. Content comes from _data/photos.yml (see docs/photos.md).
+# Only albums that have photos are shown (chips and sections); the filter chips appear only when
+# two or more albums have photos. Update the lede when new kinds of albums go live.
+---
+{%- assign _none = "" | split: "," -%}
+{%- assign all_albums = site.data.photos.albums | default: _none -%}
+{%- assign all_photos = site.data.photos.photos | default: _none -%}
+{%- assign albums = _none -%}
+{%- for a in all_albums -%}
+  {%- assign _n = all_photos | where: "album", a.slug | size -%}
+  {%- if _n > 0 -%}{%- assign albums = albums | push: a -%}{%- endif -%}
+{%- endfor -%}
+{%- assign shown = 0 -%}
+{%- assign eager_limit = 4 -%}
+
+<div class="gallery" data-gallery>
+  {%- if albums.size > 1 %}
+  <div class="gallery-filters" role="group" aria-label="Filter photos by album" data-gallery-filters hidden>
+    <button type="button" class="gallery-chip" data-filter="all" aria-pressed="true">All<span class="gallery-chip__count"><span class="visually-hidden">, </span>{{ all_photos.size }}<span class="visually-hidden"> {% if all_photos.size == 1 %}photo{% else %}photos{% endif %}</span></span></button>
+    {%- for a in albums %}
+    {%- assign _n = all_photos | where: "album", a.slug | size %}
+    <button type="button" class="gallery-chip" data-filter="{{ a.slug | escape }}" aria-pressed="false">{{ a.title | escape }}<span class="gallery-chip__count"><span class="visually-hidden">, </span>{{ _n }}<span class="visually-hidden"> {% if _n == 1 %}photo{% else %}photos{% endif %}</span></span></button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+
+  {%- for a in albums %}
+  {%- assign by_date = all_photos | where: "album", a.slug | sort: "date" | reverse -%}
+  {%- if a.cover and a.cover != "" -%}
+    {%- assign _cover = by_date | where: "file", a.cover -%}
+    {%- assign _rest = by_date | where_exp: "ph", "ph.file != a.cover" -%}
+    {%- assign album_photos = _cover | concat: _rest -%}
+  {%- else -%}
+    {%- assign album_photos = by_date -%}
+  {%- endif -%}
+  {%- assign _count = album_photos.size -%}
+  {%- capture _span -%}
+    {%- if _count > 0 -%}
+      {%- assign _newest = by_date.first.date | date: "%b %Y" -%}
+      {%- assign _oldest = by_date.last.date | date: "%b %Y" -%}
+      {%- if _newest == _oldest -%}{{ _newest }}{%- else -%}{{ _oldest }} &ndash; {{ _newest }}{%- endif -%}
+    {%- endif -%}
+  {%- endcapture %}
+
+  <section class="gallery-album" id="album-{{ a.slug | escape }}" data-album="{{ a.slug | escape }}" data-count="{{ _count }}" aria-labelledby="album-{{ a.slug | escape }}-title">
+    <header class="gallery-album__head">
+      <h2 class="gallery-album__title" id="album-{{ a.slug | escape }}-title">{{ a.title | escape }}</h2>
+      {%- if _count > 0 %}
+      <p class="gallery-album__meta">
+        {%- if a.location and a.location != "" %}<span>{{ a.location | escape }}</span>{% endif -%}
+        {%- if _span != "" %}<span>{{ _span }}</span>{% endif -%}
+        <span>{{ _count }} {% if _count == 1 %}photo{% else %}photos{% endif %}</span>
+      </p>
+      {%- endif %}
+      {%- if a.description and a.description != "" %}
+      <p class="gallery-album__desc">{{ a.description | escape }}</p>
+      {%- endif %}
+    </header>
+    <ul class="gallery-grid" role="list">
+      {%- for ph in album_photos %}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- if shown <= eager_limit %}{% assign _eager = true %}{% else %}{% assign _eager = false %}{% endif %}
+      {% include gallery/item.html photo=ph eager=_eager %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+
+  {%- if albums.size == 0 %}
+  {% include gallery/empty.html text="No photos yet." %}
+  {%- endif %}
+</div>
+
+{% include gallery/lightbox.html %}

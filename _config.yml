@@ -1,0 +1,124 @@
+# Site configuration for https://sciankit.github.io (GitHub Pages user site).
+# Built natively by GitHub Pages (github-pages gem, Jekyll 3.10). Changes here need a rebuild.
+# Ownership: core. The block marked "--- blog ---" below belongs to the blog.
+
+# ---------------------------------------------------------------------------
+# Identity (also read by jekyll-seo-tag and jekyll-feed)
+# ---------------------------------------------------------------------------
+title: "Ankit Bansal"
+tagline: "PhD student, Computational Science and Engineering, Georgia Tech"
+description: >-
+  PhD student in Computational Science and Engineering at Georgia Tech.
+  ML interatomic potentials, constant-potential DFT and LLM agents for engineering.
+url: "https://sciankit.github.io"
+baseurl: ""
+repository: sciankit/sciankit.github.io   # needed by github-metadata; do not use site.github
+lang: en
+locale: en_US
+timezone: America/New_York                # GitHub builds in UTC; keeps dates stable
+
+author:
+  name: "Ankit Bansal"
+  email: "ankitbansal@gatech.edu"
+  url: "https://sciankit.github.io"
+
+# jekyll-seo-tag: JSON-LD Person with these profiles.
+social:
+  name: "Ankit Bansal"
+  links:
+    - "https://github.com/sciankit"
+    - "https://www.linkedin.com/in/ankit-cms/"
+
+# ---------------------------------------------------------------------------
+# Navigation (header). Order follows the design brief. url has no baseurl.
+# ---------------------------------------------------------------------------
+nav:
+  - title: "Research"
+    url: "/research/"
+  - title: "Publications"
+    url: "/publications/"
+  - title: "Projects"
+    url: "/projects/"
+  - title: "Blog"
+    url: "/blog/"
+  - title: "Photos"
+    url: "/photos/"
+  - title: "CV"
+    url: "/cv/"
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+theme: null                                # stops jekyll-theme-primer from adding files
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: "2..3"
+  math_engine: mathjax                     # forced by GitHub; emits \( \) and \[ \] for KaTeX
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Jekyll 3: this list REPLACES the defaults, so everything is listed here.
+exclude:
+  - README.md
+  - DESIGN.md
+  - docs
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules
+  - "*.code-workspace"
+
+# ---------------------------------------------------------------------------
+# Front matter defaults
+# ---------------------------------------------------------------------------
+defaults:
+  - scope:
+      path: ""
+    values:
+      # Social card for every page (jekyll-seo-tag). A page or post can set its own `image`.
+      image:
+        path: "/assets/img/og.jpg"
+        width: 1200
+        height: 630
+
+  # --- blog --- (the blog may edit from here down to "--- end blog ---")
+  # Posts (_posts/ and, with --drafts, _drafts/) use the post layout. How to write one: docs/blog.md.
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Post URLs: _posts/2026-10-31-stressloop.md -> /blog/2026/stressloop/
+permalink: /blog/:year/:title/
+
+# Never publish a post dated in the future (GitHub Pages also skips them).
+future: false
+
+# Blog settings read by the blog templates (_layouts/post.html, _includes/blog/*).
+blog:
+  words_per_minute: 200        # reading time = words / this, at least 1 min
+  home_count: 3                # posts in "Recent writing" on the home page
+
+# jekyll-feed: Atom feed of the newest posts at /feed.xml.
+feed:
+  path: feed.xml
+  posts_limit: 20
+# --- end blog ---
