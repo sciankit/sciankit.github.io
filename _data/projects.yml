@@ -2,6 +2,72 @@
 # Field reference: _data/README.md. image is empty unless a public picture of the project exists.
 
 # ---------- AI ----------
+- slug: afm2struct
+  title: "AFM2Struct"
+  one_line: "Proposes structures for unknown meteorite molecules from bond-resolved AFM images, and checks every guess against simulated images."
+  period: "Dec 2026"
+  start: "2026-12"
+  category: ai
+  context: hackathon
+  event: "Microscopy Hackathon 3, Challenge 1.4"
+  org: ""
+  team: "Team of 2, with N. Kumar"
+  description: "CO-tip non-contact AFM images single molecules from the Murchison meteorite with bond resolution, but turning an image into a structure is slow expert work. In AFM2Struct, Claude proposes seed structures, and each candidate is relaxed with MACE-OFF, given GFN2-xTB charges and simulated with ppafm. Its simulated frequency-shift images are scored against the measured ones, and mass-spectrometry formula lists limit which formulas a candidate may have. On a simulated benchmark with hidden tip settings, a random-edit search with the formula filter found the true molecule in 7 of 12 runs (none of 12 without it), and no wrong structure outscored the truth."
+  highlights: []
+  awards: []
+  tags: ["LLM agents", "Atomic force microscopy", "MACE-OFF", "xTB", "ppafm", "RDKit"]
+  links: []
+  note: "In progress at the hackathon (15–17 Dec 2026). The real meteorite molecules are not resolved yet, and the code is not public yet."
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: tem-skill-factory
+  title: "TEM Skill Factory"
+  one_line: "Agents that write alignment skills for a transmission electron microscope and test them on a digital twin."
+  period: "Dec 2026"
+  start: "2026-12"
+  category: ai
+  context: hackathon
+  event: "Microscopy Hackathon 3, Challenge 3.13"
+  org: ""
+  team: ""
+  description: "Every TEM session starts with alignment, and alignment procedures are usually written by hand. TEM Skill Factory is a loop of Claude agents that writes an alignment skill, runs it on the EDMORE digital twin, and repairs it starting from the best attempt so far. A skill sees only camera images and a filtered set of AutoScript calls, and a separate scorer grades every episode against the twin's hidden true misalignment. So far it has produced an autofocus skill that passed 20 of 20 confirmation seeds with the organizers' benchmark command, and a eucentric-height skill that passed 5 of 5 validation seeds."
+  highlights: []
+  awards: []
+  tags: ["LLM agents", "Agent skills", "Electron microscopy", "Digital twin", "Claude"]
+  links: []
+  note: "In progress at the hackathon (15–17 Dec 2026). The C2-aperture task still fails, and the code is not public yet."
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
+- slug: chess-coach
+  title: "Chess Coach"
+  one_line: "Reviews my chess.com games with Stockfish and ties each recurring mistake to a principle to practice."
+  period: "Nov 2026"
+  start: "2026-11"
+  category: ai
+  context: personal
+  event: ""
+  org: ""
+  team: ""
+  description: "Chess Coach is a small web app that reviews my chess.com games with Stockfish. It scores each move by the win probability it lost (the lichess accuracy formula) and labels inaccuracies, mistakes and blunders by game phase. Each recurring weakness is tied to a principle from a classic chess book, with a drill to practice, and an optional button asks Claude for a coaching summary."
+  highlights: []
+  awards: []
+  tags: ["Python", "python-chess", "Stockfish", "Claude"]
+  links: []
+  note: "Code is not public yet."
+  related_patents: []
+  related_publications: []
+  featured: false
+  image: ""
+  image_alt: ""
+
 - slug: stressloop
   title: "StressLoop"
   one_line: "Writes CAD code for a load-bearing part, checks it with FEA and revises it. Results so far come from its rule-based baseline."
@@ -42,7 +108,9 @@
   org: ""
   team: "Team of 3, with S. Cha and P. Oza"
   description: "A multi-agent workflow built with Pydantic AI and pydantic-graph reads an experimental materials paper, figures included, and extracts structural constraints from each characterization technique (XRD, TEM, XPS and others). A sandboxed coding agent writes and runs the Python script that builds the structure. The paper's claims become typed checks, and a reviewer agent sends failing structures back for rework. The output is POSCAR and CIF files plus a script that reproduces each one."
-  highlights: []
+  highlights:
+    - "A web tool reads several papers at once, and a built structure can be rebuilt at a new size from its saved script."
+    - "Demo runs covered a CoO nanoparticle, a Ni-porphyrin molecular crystal and an NCA battery cathode."
   awards: []
   tags: ["LLM agents", "Multi-agent", "Pydantic AI", "pydantic-graph", "Materials science", "Atomic structures"]
   links:

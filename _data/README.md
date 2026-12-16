@@ -67,7 +67,7 @@ other item under "Older news".
 
 ## projects.yml (list)
 
-Order: `ai`, then `engineering`, then `course`; newest first within each. 14 projects, 2 featured.
+Order: `ai`, then `engineering`, then `course`; newest first within each. 17 projects, 2 featured.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Top-level keys: `self`, `manuscripts`, `earlier_papers`, `presentations`, `schoo
 | `first_author` | bool | Ankit is first author |
 | `title` | string | Exact title (Unicode subscripts) |
 | `venue`, `venue_short` | string | Journal; `""` while in preparation. Italicize when shown |
-| `status` | string | "Revision submitted", "Under review", "In preparation" or "Published" |
+| `status` | string | "Revision submitted", "Accepted", "Under review", "In preparation" or "Published" |
 | `year` | int or nil | nil for manuscripts in preparation |
 | `note` | string | e.g. "Submitted Jul 2026", or `""` |
 | `research` / `project` | string | Related research slug or project slug |
