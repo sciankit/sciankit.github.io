@@ -21,8 +21,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/afm2struct.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Three panels: a relaxed 1-methylpyrene molecule with atoms shaded by xTB charge, its simulated AFM image, and a noisy target image from the simulated benchmark with the matched ring skeleton drawn on top in orange."
 
 - slug: tem-skill-factory
   title: "TEM Skill Factory"
@@ -43,8 +45,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/tem-skill-factory.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Three camera frames from the EDMORE digital twin: a condensed beam disc, the spread beam over the sample, and a high-magnification frame of nanoparticles."
 
 - slug: chess-coach
   title: "Chess Coach"
@@ -65,8 +69,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/chess-coach.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "A position from one of my games: an orange arrow shows the rook capture I played, and a green arrow shows Rh1, which forced mate."
 
 - slug: stressloop
   title: "StressLoop"
@@ -120,8 +126,10 @@
   related_patents: []
   related_publications: []
   featured: true
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/paper2structure.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Three structures built by the agents, rendered in OVITO: a CoO nanoparticle, a Ni-porphyrin (Ni-TPYP) molecular crystal and a block of layered NCA cathode."
 
 - slug: moodlens
   title: "MoodLens"
@@ -148,8 +156,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/moodlens.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "The MoodLens web demo's home screen in dark mode, with a support-level badge and buttons to chat, talk or hear an audiobook."
 
 - slug: running-buddy
   title: "Running Buddy"
@@ -201,8 +211,10 @@
   related_patents: ["449733", "425247"]
   related_publications: ["pres-ncmdao-2022", "pres-ehw-2022", "pres-ehw-2023", "pres-chc-2022"]
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/hyperloop-vacuum-tube.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Illustration of a thin vacuum tube buckling under outside air pressure into four lobes, shaded by how far the wall moves."
 
 - slug: hyperloop-piston-effect
   title: "Piston-effect mitigation for hyperloop tubes"
@@ -223,8 +235,10 @@
   related_patents: ["587506"]
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/hyperloop-piston-effect.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Schematic based on the patent drawings: air pushed ahead of a pod (orange) escapes through a cross-passage into the parallel tube used by pods going the other way."
 
 - slug: hyperloop-cooling
   title: "Cooling inside a vacuum tube"
@@ -356,8 +370,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/ppar-gnn-few-shot.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "The PPARγ ligand-binding domain (PDB 2PRG) as a gray cartoon, with the agonist rosiglitazone bound in its pocket as orange sticks."
 
 - slug: cyber-sird
   title: "Cyber-SIRD: modeling malware spread"
@@ -378,8 +394,10 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/cyber-sird.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Simulated SIRD curves for computers on a network, with illustrative parameters: infected computers (orange) peak early and then settle, while recovered and dead computers rise."
 
 - slug: bird-call-classification
   title: "Bird-call classification"
@@ -400,5 +418,7 @@
   related_patents: []
   related_publications: []
   featured: false
-  image: ""
-  image_alt: ""
+  image: "/assets/photos/projects/bird-call-classification.jpg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Mel spectrogram of two White-crowned Sparrow songs (public-domain recording by the U.S. National Park Service, Denali), showing whistles followed by buzzy trills."
